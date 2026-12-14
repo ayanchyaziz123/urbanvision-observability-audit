@@ -200,7 +200,7 @@ sampling variances.
 
 \paragraph{Units}
 The units are 2020 census tracts in the Bronx, Brooklyn, Manhattan and Queens. Staten Island is
-not covered by the image sampling frame of the parent study \citep{rahman_prior}. Of the tracts in these
+not covered by the image sampling frame of \citet{rahman_prior}. Of the tracts in these
 boroughs, 1,813 contain at least one image chip. After target-specific validity filters
 (population $\geq 200$, renter households $\geq 50$, housing units $\geq 50$), 1,760--1,775
 tracts and 3,511--3,550 tract-years enter each primary analysis (\cref{tab:targets}).
@@ -210,7 +210,7 @@ NAIP orthoimagery (USDA, via Google Earth Engine) for 2017, 2019, 2021 and 2022 
 fixed footprints of $224\times224$\,m, resampled to 1\,m ground sampling distance. The four bands
 are red, green, blue and near-infrared; the encoders use RGB. The 3,591 footprints were laid out on
 a regular grid within each of 181 Neighbourhood Tabulation Areas (NTAs), at most 20 per NTA, for
-the parent NTA-level study. Each chip is assigned to the tract containing its centroid. Tracts
+the NTA-level study of \citet{rahman_prior}. Each chip is assigned to the tract containing its centroid. Tracts
 therefore have 1--11 chips (median 2). The chips cover a median of 30\%, 44\% and 60\% of tract
 area in tracts with 1, 2 and $\geq 3$ chips (\cref{fig:map}b). \Cref{sec:coverage} tests whether
 this partial coverage matters.
@@ -377,7 +377,7 @@ Out-of-fold (OOF) predictions are produced under four nested schemes:
         (seed 0, 20 initialisations);
   \item \texttt{borough}: leave-one-borough-out.
 \end{itemize}
-The blocks are the same ones used in the parent NTA analysis (\cref{fig:map}a). The \texttt{block} scheme is the
+The blocks are the same ones used in the NTA analysis of \citet{rahman_prior} (\cref{fig:map}a). The \texttt{block} scheme is the
 primary test of location-independent skill. A test tract then has no training tract within its
 block, so a model cannot rely on nearby labelled neighbours.
 
@@ -509,9 +509,9 @@ All ablations use CLIP and block holdout unless noted:
 \label{sec:results}
 
 \subsection{Background: the NTA-level shortcut}
-The parent study \citep{rahman_prior} worked at NTA level (181 NTAs, rent burden). There, DINOv2
-image features gave OOF $\Rtwo=0.39$ [0.30, 0.46] with NTAs held out, but $-0.02$ [$-0.12$, 0.07]
-with spatial blocks held out. The coordinate GP fell from 0.47 to 0.06. This collapse motivated the
+\citet{rahman_prior} worked at NTA level (181 NTAs, rent burden). In that setting, DINOv2
+image features give OOF $\Rtwo=0.39$ [0.30, 0.46] with NTAs held out, but $-0.02$ [$-0.12$, 0.07]
+with spatial blocks held out. The coordinate GP falls from 0.47 to 0.06. This collapse motivated the
 tract-level audit: we needed to know whether it reflects the target (rent burden), the aggregation
 scale, or imagery in general.
 
