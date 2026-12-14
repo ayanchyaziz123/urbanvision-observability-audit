@@ -1008,8 +1008,10 @@ as a reporting standard for imagery-based urban estimation.
 \section*{Reproducibility and data availability}
 \begin{sloppypar}
 All data are public: NAIP via Google Earth Engine, and ACS 5-year tables and TIGER relationship
-files from the US Census Bureau. Code, pinned model revisions, seeds, request ledgers and every
-result file are in the project repository [URL to be added]. \texttt{docs/REPRODUCIBILITY\_C.md}
+files from the US Census Bureau. Code, pinned model revisions, seeds and every
+result file are in the project repository,
+\url{https://github.com/ayanchyaziz123/urbanvision-observability-audit}. Raw imagery,
+embeddings and model weights are not redistributed; the pipeline downloads and regenerates them. \texttt{docs/REPRODUCIBILITY\_C.md}
 gives the exact command sequence, software versions and runtimes (Apple M2, 8 GB RAM). The pinned
 model revisions are DINOv2-small \texttt{ed25f3a}, CLIP ViT-B/16 \texttt{57c2164}, torchvision
 ResNet50 \texttt{IMAGENET1K\_V2} and SatlasPretrain \texttt{aerial\_swinb\_si} at \texttt{081d660}.
