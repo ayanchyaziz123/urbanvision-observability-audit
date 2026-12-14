@@ -1,0 +1,26 @@
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{Temporal (test 2022--2023)} & \multicolumn{2}{c}{Rolling origin (2019--2023)} & LOBO \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}
+Model & SS & $R^2_{\Delta}$ & SS & $R^2_{\Delta}$ & SS \\
+\midrule
+Persistence & +0.000 & -0.043 & +0.000 & -0.003 & +0.000 \\
+Persistence + mean change & -0.087 & -0.134 & -0.008 & -0.011 & -0.082 \\
+AR(1) on change & -0.040 & -0.086 & +0.041 & 0.038 & -0.049 \\
+Ridge (tabular) & -0.284 & -0.340 & -0.054 & -0.056 & -0.351 \\
+LightGBM (tabular, change) & -0.721 $\pm$ 0.077 & -0.796 & -0.062 $\pm$ 0.024 & -0.065 & -0.449 $\pm$ 0.027 \\
+LightGBM (tabular, level) & -0.493 $\pm$ 0.054 & -0.558 & -0.032 $\pm$ 0.006 & -0.035 & -0.473 $\pm$ 0.008 \\
+MLP (tabular) & -0.624 $\pm$ 0.164 & -0.694 & -0.050 $\pm$ 0.029 & -0.053 & -0.481 $\pm$ 0.025 \\
+Image only & -0.435 $\pm$ 0.144 & -0.497 & -0.062 $\pm$ 0.030 & -0.065 & -0.193 $\pm$ 0.020 \\
+Tabular + image, no gate & -0.658 $\pm$ 0.174 & -0.730 & -0.033 $\pm$ 0.031 & -0.036 & -0.502 $\pm$ 0.111 \\
+UrbanVision without imagery & -0.539 $\pm$ 0.076 & -0.606 & +0.065 $\pm$ 0.020 & 0.063 & -0.420 $\pm$ 0.171 \\
+UrbanVision without gate & -0.720 $\pm$ 0.100 & -0.794 & -0.025 $\pm$ 0.029 & -0.028 & -0.555 $\pm$ 0.047 \\
+UrbanVision without graph & -0.831 $\pm$ 0.187 & -0.910 & -0.032 $\pm$ 0.035 & -0.035 & -0.493 $\pm$ 0.145 \\
+UrbanVision without GRU & -0.633 $\pm$ 0.220 & -0.704 & -0.021 $\pm$ 0.011 & -0.024 & -0.488 $\pm$ 0.179 \\
+UrbanVision, images shuffled across NTAs & -0.646 $\pm$ 0.084 & -0.717 & -0.027 $\pm$ 0.024 & -0.030 & -0.665 $\pm$ 0.149 \\
+UrbanVision (full) & -0.712 $\pm$ 0.071 & -0.786 & -0.020 $\pm$ 0.024 & -0.023 & -0.556 $\pm$ 0.139 \\
+Image change only & -0.062 $\pm$ 0.004 & -0.109 & -0.034 $\pm$ 0.006 & -0.037 & -0.076 $\pm$ 0.012 \\
+UrbanVision + image change, shuffled & -0.448 $\pm$ 0.094 & -0.511 & -0.029 $\pm$ 0.023 & -0.032 & -0.575 $\pm$ 0.106 \\
+UrbanVision + image change & -0.474 $\pm$ 0.135 & -0.538 & -0.009 $\pm$ 0.015 & -0.011 & -0.469 $\pm$ 0.064 \\
+\bottomrule
+\end{tabular}

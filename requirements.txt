@@ -1,0 +1,43 @@
+# UrbanVision: Python 3.11 recommended (tested on 3.11 and 3.12).
+# Install PyTorch first for your platform if pip picks the wrong build:
+#   https://pytorch.org/get-started/locally/
+
+# Core numerics
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+pyyaml>=6.0
+requests>=2.31
+tqdm>=4.65
+
+# Geospatial
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.6
+rasterio>=1.3
+pyarrow>=14
+libpysal>=4.9
+esda>=2.5
+earthengine-api>=0.1.390
+
+# Machine learning
+scikit-learn>=1.3
+lightgbm>=4.0
+xgboost>=2.0
+
+# Deep learning (Phases 4-7)
+torch>=2.2
+torchvision>=0.17
+torch-geometric>=2.5
+transformers>=4.40
+tensorboard>=2.15
+
+# Explainability
+shap>=0.44
+captum>=0.7
+
+# Plotting
+matplotlib>=3.8
+
+# Testing
+pytest>=7.4

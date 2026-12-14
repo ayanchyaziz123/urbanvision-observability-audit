@@ -1,0 +1,97 @@
+{
+  "protocol": "primary",
+  "n_samples": 1810,
+  "transitions": [
+    {
+      "t": 2014,
+      "acs_vintage": 2013.0,
+      "n": 181.0,
+      "persistence_r2": 0.8749,
+      "persistence_rmse": 0.0234,
+      "sd_dy": 0.023,
+      "median_target_se": 0.0191
+    },
+    {
+      "t": 2015,
+      "acs_vintage": 2014.0,
+      "n": 181.0,
+      "persistence_r2": 0.8683,
+      "persistence_rmse": 0.0245,
+      "sd_dy": 0.0244,
+      "median_target_se": 0.0193
+    },
+    {
+      "t": 2016,
+      "acs_vintage": 2015.0,
+      "n": 181.0,
+      "persistence_r2": 0.8727,
+      "persistence_rmse": 0.0241,
+      "sd_dy": 0.0238,
+      "median_target_se": 0.0197
+    },
+    {
+      "t": 2017,
+      "acs_vintage": 2016.0,
+      "n": 181.0,
+      "persistence_r2": 0.8765,
+      "persistence_rmse": 0.0236,
+      "sd_dy": 0.0231,
+      "median_target_se": 0.0194
+    },
+    {
+      "t": 2018,
+      "acs_vintage": 2017.0,
+      "n": 181.0,
+      "persistence_r2": 0.8571,
+      "persistence_rmse": 0.0246,
+      "sd_dy": 0.0222,
+      "median_target_se": 0.0196
+    },
+    {
+      "t": 2019,
+      "acs_vintage": 2018.0,
+      "n": 181.0,
+      "persistence_r2": 0.7677,
+      "persistence_rmse": 0.0313,
+      "sd_dy": 0.0288,
+      "median_target_se": 0.0235
+    },
+    {
+      "t": 2020,
+      "acs_vintage": 2019.0,
+      "n": 181.0,
+      "persistence_r2": 0.7685,
+      "persistence_rmse": 0.0314,
+      "sd_dy": 0.0313,
+      "median_target_se": 0.0242
+    },
+    {
+      "t": 2021,
+      "acs_vintage": 2019.0,
+      "n": 181.0,
+      "persistence_r2": 0.6739,
+      "persistence_rmse": 0.0363,
+      "sd_dy": 0.0362,
+      "median_target_se": 0.0249
+    },
+    {
+      "t": 2022,
+      "acs_vintage": 2021.0,
+      "n": 181.0,
+      "persistence_r2": 0.8066,
+      "persistence_rmse": 0.0276,
+      "sd_dy": 0.0276,
+      "median_target_se": 0.0252
+    },
+    {
+      "t": 2023,
+      "acs_vintage": 2022.0,
+      "n": 181.0,
+      "persistence_r2": 0.7879,
+      "persistence_rmse": 0.0288,
+      "sd_dy": 0.0273,
+      "median_target_se": 0.0258
+    }
+  ],
+  "release_dates_verified": false
+}

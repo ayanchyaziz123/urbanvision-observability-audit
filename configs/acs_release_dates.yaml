@@ -1,0 +1,28 @@
+# Public release dates of ACS 5-year estimates (vintage -> date the data became
+# available). Used to enforce the forecast cutoff: an ACS vintage may only be
+# used as an input if it was released on or before the cutoff date.
+#
+# STATUS: these dates were entered from recollection of the Census Bureau's
+# data-release announcements and have NOT yet been checked against
+#   https://www.census.gov/programs-surveys/acs/news/data-releases.html
+# Verify each one and set verified: true. Where a date is unknown (null), the
+# pipeline falls back to the conservative rule `fallback_rule`.
+
+fallback_rule: "vintage_year + 2, January 31"   # later than any normal December release
+verified: false
+
+release_dates:
+  2012: "2013-12-17"
+  2013: "2014-12-04"
+  2014: "2015-12-03"
+  2015: "2016-12-08"
+  2016: "2017-12-07"
+  2017: "2018-12-06"
+  2018: "2019-12-19"
+  2019: "2020-12-10"
+  2020: "2022-03-17"   # delayed by COVID-19 data-collection disruption
+  2021: "2022-12-08"
+  2022: "2023-12-07"
+  2023: "2024-12-12"
+  2024: null           # unknown: verify (2025 releases may have shifted)
+  2025: null

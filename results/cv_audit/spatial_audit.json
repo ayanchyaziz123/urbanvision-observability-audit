@@ -1,0 +1,54 @@
+{
+  "n_rows": 724,
+  "n_ntas": 181,
+  "years": [
+    2017,
+    2019,
+    2021,
+    2022
+  ],
+  "var_y": 0.004306876914650892,
+  "mean_psi": 0.0006390840072351589,
+  "schemes": {
+    "cluster": {
+      "zero_correction_rate": {
+        "census_full+image_resid": 0.5,
+        "census_full_lag5+image_resid": 0.5,
+        "census_no_income+image_resid": 0.0,
+        "census_no_income_lag5+image_resid": 0.3,
+        "census_no_income_no_rent+image_resid": 0.1,
+        "census_no_income_no_rent_lag5+image_resid": 0.5,
+        "census_no_rent+image_resid": 0.3,
+        "census_no_rent_lag5+image_resid": 0.6,
+        "coord_gp+image_resid": 0.1
+      }
+    },
+    "nta5": {
+      "zero_correction_rate": {
+        "census_full+image_resid": 0.0,
+        "census_full_lag5+image_resid": 0.2,
+        "census_no_income+image_resid": 0.0,
+        "census_no_income_lag5+image_resid": 0.2,
+        "census_no_income_no_rent+image_resid": 0.0,
+        "census_no_income_no_rent_lag5+image_resid": 0.0,
+        "census_no_rent+image_resid": 0.0,
+        "census_no_rent_lag5+image_resid": 0.0,
+        "coord_gp+image_resid": 0.2
+      }
+    },
+    "borough": {
+      "zero_correction_rate": {
+        "census_full+image_resid": 0.75,
+        "census_full_lag5+image_resid": 0.5,
+        "census_no_income+image_resid": 0.25,
+        "census_no_income_lag5+image_resid": 0.75,
+        "census_no_income_no_rent+image_resid": 0.25,
+        "census_no_income_no_rent_lag5+image_resid": 0.75,
+        "census_no_rent+image_resid": 0.25,
+        "census_no_rent_lag5+image_resid": 0.25,
+        "coord_gp+image_resid": 0.0
+      }
+    }
+  },
+  "seconds": 146
+}

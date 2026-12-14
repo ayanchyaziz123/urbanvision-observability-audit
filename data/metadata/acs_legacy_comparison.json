@@ -1,0 +1,137 @@
+{
+  "matched_tract_years": 23059,
+  "columns": {
+    "median_hh_income": {
+      "n": 22230,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "renter_median_income": {
+      "n": 21457,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "median_gross_rent": {
+      "n": 22130,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "median_contract_rent": {
+      "n": 22111,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "renter_hh_total": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "rent_burden_30_34": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "rent_burden_35_39": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "rent_burden_40_49": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "rent_burden_50plus": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "total_occupied_units": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "owner_occupied": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "renter_occupied": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "total_housing_units": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "vacant_units": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "labor_force": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "unemployed": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "population": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "renter_hh_crowding_total": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "total_workers": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "transit_workers": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "gini_coefficient": {
+      "n": 22333,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    },
+    "state_fips": {
+      "n": 23059,
+      "share_equal": 1.0,
+      "max_abs_diff": 0.0,
+      "nan_mismatch": 0
+    }
+  }
+}

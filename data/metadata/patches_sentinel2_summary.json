@@ -1,0 +1,14 @@
+{
+  "source": "sentinel2",
+  "footprint_m": 640.0,
+  "n_ntas": 181,
+  "n_patches": 1176,
+  "patches_per_nta": {
+    "min": 1,
+    "median": 6.0,
+    "max": 18
+  },
+  "ntas_below_target": 181,
+  "fallback_centre_patches": 1,
+  "overlapping_pairs": 2
+}

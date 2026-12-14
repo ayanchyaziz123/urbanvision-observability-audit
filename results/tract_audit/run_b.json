@@ -1,0 +1,80 @@
+{
+  "targets": {
+    "log_pop_density": {
+      "n_rows": 3550,
+      "n_tracts": 1775,
+      "reliability": 0.974929764987909,
+      "covariates": [
+        "vacancy_rate",
+        "renter_share",
+        "unemployment_rate",
+        "transit_commute_rate",
+        "renter_severe_crowding_rate",
+        "log_median_income",
+        "log_renter_median_income",
+        "log_median_gross_rent",
+        "log_median_contract_rent",
+        "gini_coefficient",
+        "rent_to_income",
+        "poverty_rate",
+        "bachelors_plus"
+      ],
+      "class": "physical-demographic"
+    },
+    "bachelors_plus": {
+      "n_rows": 3550,
+      "n_tracts": 1775,
+      "reliability": 0.9427855021316246,
+      "covariates": [
+        "vacancy_rate",
+        "renter_share",
+        "unemployment_rate",
+        "transit_commute_rate",
+        "renter_severe_crowding_rate",
+        "log_median_income",
+        "log_renter_median_income",
+        "log_median_gross_rent",
+        "log_median_contract_rent",
+        "gini_coefficient",
+        "rent_to_income",
+        "poverty_rate",
+        "log_housing_density",
+        "log_pop_density"
+      ],
+      "class": "socioeconomic"
+    },
+    "poverty_rate": {
+      "n_rows": 3546,
+      "n_tracts": 1773,
+      "reliability": 0.7997638060934069,
+      "covariates": [
+        "vacancy_rate",
+        "renter_share",
+        "unemployment_rate",
+        "transit_commute_rate",
+        "renter_severe_crowding_rate",
+        "log_median_gross_rent",
+        "log_median_contract_rent",
+        "bachelors_plus",
+        "log_housing_density",
+        "log_pop_density"
+      ],
+      "class": "socioeconomic"
+    }
+  },
+  "encoders": [
+    "dinov2-small",
+    "clip",
+    "resnet50",
+    "satlas"
+  ],
+  "schemes": [
+    "unit5",
+    "group5",
+    "cluster",
+    "borough"
+  ],
+  "B": 1000,
+  "n_clusters": 10,
+  "seconds": 714
+}

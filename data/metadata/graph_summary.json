@@ -1,0 +1,11 @@
+{
+  "nodes": 181,
+  "undirected_edges": 421,
+  "snap_m": 50.0,
+  "isolated_before_knn": [],
+  "knn_edges_undirected": 0,
+  "degree_min": 1,
+  "degree_median": 5.0,
+  "degree_max": 9,
+  "connected_components": 3
+}

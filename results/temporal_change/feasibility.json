@@ -1,0 +1,105 @@
+{
+  "nuisance_by_pair": {
+    "2017->2019": {
+      "r2_nuisance": 0.18328403498998302,
+      "mean_dist": 0.37260317206604343,
+      "months": [
+        "2017-08",
+        "2017-09",
+        "2019-08",
+        "2019-09"
+      ]
+    },
+    "2019->2021": {
+      "r2_nuisance": 0.21867010152261757,
+      "mean_dist": 0.430661450152255,
+      "months": [
+        "2019-08",
+        "2019-09",
+        "2021-10",
+        "2021-11"
+      ]
+    },
+    "2021->2022": {
+      "r2_nuisance": 0.27564990096133557,
+      "mean_dist": 0.4143156990248881,
+      "months": [
+        "2021-10",
+        "2021-11",
+        "2022-07",
+        "2022-09"
+      ]
+    },
+    "2017->2022": {
+      "r2_nuisance": 0.07309176444765364,
+      "mean_dist": 0.40601201067715303,
+      "months": [
+        "2017-08",
+        "2017-09",
+        "2022-07",
+        "2022-09"
+      ]
+    },
+    "2017->2021": {
+      "r2_nuisance": 0.1739014476894779,
+      "mean_dist": 0.4538034319696309,
+      "months": [
+        "2017-08",
+        "2017-09",
+        "2021-10",
+        "2021-11"
+      ]
+    },
+    "2019->2022": {
+      "r2_nuisance": 0.0639884082397798,
+      "mean_dist": 0.3995013539005437,
+      "months": [
+        "2019-08",
+        "2019-09",
+        "2022-07",
+        "2022-09"
+      ]
+    }
+  },
+  "split_half_reliability": {
+    "2017->2019": 0.9179508858099019,
+    "2017->2021": 0.8000281861598113,
+    "2017->2022": 0.8803729059806363,
+    "2019->2021": 0.8607734161524977,
+    "2019->2022": 0.857670496431034,
+    "2021->2022": 0.7873112765277932
+  },
+  "mean_raw_distance_by_pair": {
+    "2017->2019": 0.37260317206604343,
+    "2017->2021": 0.4538034319696309,
+    "2017->2022": 0.40601201067715303,
+    "2019->2021": 0.430661450152255,
+    "2019->2022": 0.3995013539005437,
+    "2021->2022": 0.4143156990248881
+  },
+  "acs_change_reliability": {
+    "log_units_17_22": 0.8202172693146801,
+    "log_pop_17_22": 0.6663326704011887,
+    "burden_17_22": 0.3744459262251586
+  },
+  "top10_change_17_22": [
+    "Gramercy (Manhattan)",
+    "East Village (Manhattan)",
+    "Midtown South-Flatiron-Union Square (Manhattan)",
+    "Upper West Side-Lincoln Square (Manhattan)",
+    "Midtown-Times Square (Manhattan)",
+    "Hell's Kitchen (Manhattan)",
+    "East Midtown-Turtle Bay (Manhattan)",
+    "Murray Hill-Kips Bay (Manhattan)",
+    "Upper West Side (Central) (Manhattan)",
+    "Stuyvesant Town-Peter Cooper Village (Manhattan)"
+  ],
+  "bottom5_change_17_22": [
+    "Allerton (Bronx)",
+    "Canarsie (Brooklyn)",
+    "Gravesend (South) (Brooklyn)",
+    "Co-op City (Bronx)",
+    "Sunset Park (Central) (Brooklyn)"
+  ],
+  "corr_change_17_19_vs_19_22": 0.5203893712181005
+}

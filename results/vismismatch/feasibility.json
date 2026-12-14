@@ -1,0 +1,143 @@
+{
+  "pair_sets_mean_over_years": {
+    "dmatch": {
+      "n_pairs": 627.5,
+      "mean_sim": 0.1933,
+      "median_km": 4.7238,
+      "same_borough": 0.6068,
+      "mean_abs_dy": 0.0641,
+      "frac_sig_raw": 0.4093,
+      "frac_sig_bh": 0.3268
+    },
+    "geo": {
+      "n_pairs": 539.0,
+      "mean_sim": 0.4271,
+      "median_km": 1.9728,
+      "same_borough": 0.9202,
+      "mean_abs_dy": 0.0518,
+      "frac_sig_raw": 0.295,
+      "frac_sig_bh": 0.1832
+    },
+    "random": {
+      "n_pairs": 16290.0,
+      "mean_sim": -0.0036,
+      "median_km": 13.4308,
+      "same_borough": 0.261,
+      "mean_abs_dy": 0.0749,
+      "frac_sig_raw": 0.4911,
+      "frac_sig_bh": 0.4208
+    },
+    "visual": {
+      "n_pairs": 627.5,
+      "mean_sim": 0.6311,
+      "median_km": 4.7173,
+      "same_borough": 0.6917,
+      "mean_abs_dy": 0.0558,
+      "frac_sig_raw": 0.3263,
+      "frac_sig_bh": 0.2226
+    },
+    "visual_far_xboro": {
+      "n_pairs": 168.5,
+      "mean_sim": 0.5769,
+      "median_km": 13.6706,
+      "same_borough": 0.0,
+      "mean_abs_dy": 0.0714,
+      "frac_sig_raw": 0.4622,
+      "frac_sig_bh": 0.378
+    }
+  },
+  "association_all_pairs": {
+    "2017": {
+      "corr_sim_dist": -0.2908839014339033,
+      "beta_sim_on_absdy_per_sd": -0.004621241522646783,
+      "beta_ci": [
+        -0.007243228141153094,
+        -0.0022305038012385803
+      ],
+      "sd_absdy": 0.056439345292715305
+    },
+    "2019": {
+      "corr_sim_dist": -0.324288299927326,
+      "beta_sim_on_absdy_per_sd": -0.004378332629925518,
+      "beta_ci": [
+        -0.0063319380827650115,
+        -0.0024842128031776186
+      ],
+      "sd_absdy": 0.054250037897485955
+    },
+    "2021": {
+      "corr_sim_dist": -0.33852945469281764,
+      "beta_sim_on_absdy_per_sd": -0.003267086954599385,
+      "beta_ci": [
+        -0.006200138810688833,
+        -0.0008299003426277223
+      ],
+      "sd_absdy": 0.054495887488784193
+    },
+    "2022": {
+      "corr_sim_dist": -0.3104734991115544,
+      "beta_sim_on_absdy_per_sd": -0.0018452956586017292,
+      "beta_ci": [
+        -0.0043267556828362344,
+        0.00037762351451446933
+      ],
+      "sd_absdy": 0.05325644774402478
+    }
+  },
+  "nta_mismatch": {
+    "corr_mismatch_2017_vs_2022": 0.4780705482362941,
+    "corr_mismatch_vs_extremity_2022": 0.42201444963875895
+  },
+  "explain_sig_visual_pairs": {
+    "n_sig_pairs": 559,
+    "by_covariate": {
+      "unemployment_rate": {
+        "mean_diff_sd": 0.6726796627713278,
+        "frac_positive": 0.7012522361359571,
+        "sign_test_p": 7.436421425513795e-22
+      },
+      "renter_share": {
+        "mean_diff_sd": 0.40465840300934697,
+        "frac_positive": 0.6994633273703041,
+        "sign_test_p": 1.7459964592628744e-21
+      },
+      "transit_commute_rate": {
+        "mean_diff_sd": -0.1108496922311437,
+        "frac_positive": 0.49552772808586765,
+        "sign_test_p": 0.8656728286887887
+      },
+      "renter_severe_crowding_rate": {
+        "mean_diff_sd": 0.9626817094835164,
+        "frac_positive": 0.8121645796064401,
+        "sign_test_p": 1.1190623458744294e-52
+      },
+      "vacancy_rate": {
+        "mean_diff_sd": -0.31452247269187567,
+        "frac_positive": 0.4490161001788909,
+        "sign_test_p": 0.017779387767041174
+      },
+      "log_renter_median_income": {
+        "mean_diff_sd": -1.187055953772043,
+        "frac_positive": 0.1001788908765653,
+        "sign_test_p": 6.939696836303887e-91
+      }
+    }
+  },
+  "cross_year_self_retrieval": {
+    "2017->2019": {
+      "top1": 0.7845303867403315,
+      "top5": 0.9005524861878453,
+      "n": 181
+    },
+    "2019->2021": {
+      "top1": 0.6795580110497238,
+      "top5": 0.8397790055248618,
+      "n": 181
+    },
+    "2021->2022": {
+      "top1": 0.7900552486187845,
+      "top5": 0.9226519337016574,
+      "n": 181
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "chips_by_year": {
+    "2017": {
+      "n": 3591,
+      "valid_frac_mean": 1.0,
+      "chips_with_gaps": 0,
+      "land_frac_mean": 0.9808,
+      "chips_under_95pct_land": 268,
+      "mean_rgb": 122.1263,
+      "mean_nir": 151.9732,
+      "acq_first": "2017-08-09",
+      "acq_last": "2017-09-10",
+      "acq_missing": 0
+    },
+    "2019": {
+      "n": 3591,
+      "valid_frac_mean": 1.0,
+      "chips_with_gaps": 0,
+      "land_frac_mean": 0.9808,
+      "chips_under_95pct_land": 268,
+      "mean_rgb": 121.8218,
+      "mean_nir": 128.1396,
+      "acq_first": "2019-08-09",
+      "acq_last": "2019-09-17",
+      "acq_missing": 0
+    },
+    "2021": {
+      "n": 3591,
+      "valid_frac_mean": 1.0,
+      "chips_with_gaps": 0,
+      "land_frac_mean": 0.9808,
+      "chips_under_95pct_land": 268,
+      "mean_rgb": 123.3998,
+      "mean_nir": 102.9303,
+      "acq_first": "2021-10-01",
+      "acq_last": "2021-11-05",
+      "acq_missing": 0
+    },
+    "2022": {
+      "n": 3591,
+      "valid_frac_mean": 1.0,
+      "chips_with_gaps": 0,
+      "land_frac_mean": 0.9808,
+      "chips_under_95pct_land": 268,
+      "mean_rgb": 143.1058,
+      "mean_nir": 162.2682,
+      "acq_first": "2022-07-19",
+      "acq_last": "2022-09-15",
+      "acq_missing": 0
+    }
+  },
+  "manifest_by_t": {
+    "2013": {
+      "has_naip": 0.0,
+      "naip_year": null,
+      "age_median": null,
+      "quality_median": null
+    },
+    "2014": {
+      "has_naip": 0.0,
+      "naip_year": null,
+      "age_median": null,
+      "quality_median": null
+    },
+    "2015": {
+      "has_naip": 0.0,
+      "naip_year": null,
+      "age_median": null,
+      "quality_median": null
+    },
+    "2016": {
+      "has_naip": 1.0,
+      "naip_year": 2017.0,
+      "age_median": 0.329,
+      "quality_median": 1.0
+    },
+    "2017": {
+      "has_naip": 1.0,
+      "naip_year": 2017.0,
+      "age_median": 1.325,
+      "quality_median": 1.0
+    },
+    "2018": {
+      "has_naip": 1.0,
+      "naip_year": 2019.0,
+      "age_median": 0.304,
+      "quality_median": 1.0
+    },
+    "2019": {
+      "has_naip": 1.0,
+      "naip_year": 2019.0,
+      "age_median": 1.281,
+      "quality_median": 1.0
+    },
+    "2020": {
+      "has_naip": 1.0,
+      "naip_year": 2021.0,
+      "age_median": 0.361,
+      "quality_median": 1.0
+    },
+    "2021": {
+      "has_naip": 1.0,
+      "naip_year": 2022.0,
+      "age_median": 0.389,
+      "quality_median": 1.0
+    },
+    "2022": {
+      "has_naip": 1.0,
+      "naip_year": 2022.0,
+      "age_median": 1.385,
+      "quality_median": 1.0
+    },
+    "2023": {
+      "has_naip": 1.0,
+      "naip_year": 2022.0,
+      "age_median": 2.401,
+      "quality_median": 1.0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+what,metric,est,lo,hi,p_le0,p_ge0,target,scheme
+year_mean,r2,-0.07754292812367858,-0.08345331881085327,-0.07213583498494527,,,log_housing_density,cluster
+coord_knn,r2,0.32456584588915616,0.27751580817183413,0.35134525189521204,,,log_housing_density,cluster
+coord_gp,r2,-0.012360194038599337,-0.07087285880839667,0.04506489212308999,,,log_housing_density,cluster
+census,r2,0.43154200022602096,0.40785992139224075,0.46133067588080734,,,log_housing_density,cluster
+census_lag5,r2,0.42396633990397026,0.3961902602315428,0.4448984750581428,,,log_housing_density,cluster
+image|dinov2-small,r2,0.5209405708414074,0.47623537794081716,0.5534337556239045,,,log_housing_density,cluster
+coord_gp+image_resid|dinov2-small,r2,0.22057278103479305,0.1613347434695993,0.2764426780138039,,,log_housing_density,cluster
+census+image_resid|dinov2-small,r2,0.5569677537347855,0.5271967726526766,0.592286997534791,,,log_housing_density,cluster
+census_lag5+image_resid|dinov2-small,r2,0.5560718557883877,0.5149434517792965,0.5926845169483017,,,log_housing_density,cluster
+image|dinov2-small - coord_gp,r2,0.5333007648800068,0.47470279425707246,0.5962289545080913,0.0,,log_housing_density,cluster
+coord_gp+image_resid|dinov2-small - coord_gp,r2,0.2329329750733924,0.18295436882027322,0.28367143095958347,0.0,,log_housing_density,cluster
+census+image_resid|dinov2-small - census,r2,0.1254257535087645,0.10522904579134074,0.14970612515650164,0.0,,log_housing_density,cluster
+census_lag5+image_resid|dinov2-small - census_lag5,r2,0.13210551588441743,0.10942532952564318,0.15536946777279625,0.0,,log_housing_density,cluster

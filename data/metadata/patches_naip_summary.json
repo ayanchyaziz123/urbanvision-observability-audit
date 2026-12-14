@@ -1,0 +1,14 @@
+{
+  "source": "naip",
+  "footprint_m": 224.0,
+  "n_ntas": 181,
+  "n_patches": 3591,
+  "patches_per_nta": {
+    "min": 11,
+    "median": 20.0,
+    "max": 20
+  },
+  "ntas_below_target": 7,
+  "fallback_centre_patches": 0,
+  "overlapping_pairs": 0
+}

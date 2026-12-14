@@ -1,0 +1,417 @@
+{
+  "generated": "2026-12-13T02:24:23",
+  "sources": [
+    {
+      "source": "Legacy panel (published study)",
+      "status": "collected",
+      "detail": "ledger {'done': 7}"
+    },
+    {
+      "source": "NYC boundaries + tract crosswalks",
+      "status": "collected",
+      "detail": "ledger {'done': 7}"
+    },
+    {
+      "source": "ACS 5-year (Census API)",
+      "status": "blocked: credentials",
+      "detail": "set CENSUS_API_KEY (free key: https://api.census.gov/data/key_signup.html)"
+    },
+    {
+      "source": "Zillow ZORI (ZIP)",
+      "status": "collected",
+      "detail": "155 ZIPs, 2015-01-31..2026-10-31"
+    },
+    {
+      "source": "Executed evictions (NYC Open Data)",
+      "status": "collected",
+      "detail": "126636 records 2017-01-03..2026-12-11"
+    },
+    {
+      "source": "Sentinel-2 L2A composites (GEE)",
+      "status": "blocked: credentials",
+      "detail": "Earth Engine project/auth required (docs/GEE_AUTHENTICATION.md)"
+    },
+    {
+      "source": "NAIP aerial chips (GEE)",
+      "status": "blocked: credentials",
+      "detail": "Earth Engine project/auth required (docs/GEE_AUTHENTICATION.md)"
+    },
+    {
+      "source": "OpenStreetMap attic counts (optional)",
+      "status": "partial",
+      "detail": "ledger {'done': 1}"
+    },
+    {
+      "source": "Mapillary street-level (optional)",
+      "status": "disabled",
+      "detail": "ledger {}"
+    }
+  ],
+  "legacy_audit": {
+    "panel": {
+      "rows_per_year": {
+        "2012": 224,
+        "2013": 224,
+        "2014": 224,
+        "2015": 224,
+        "2016": 224,
+        "2017": 224,
+        "2018": 224,
+        "2019": 224,
+        "2020": 240,
+        "2021": 240,
+        "2022": 240
+      },
+      "n_units": 239,
+      "units_with_all_years": 223,
+      "units_with_missing_years": 16,
+      "units_per_borough": {
+        "Bronx": 50,
+        "Brooklyn": 69,
+        "Manhattan": 39,
+        "Queens": 82
+      },
+      "duplicate_unit_years": 11,
+      "all_zero_columns": [
+        "eviction_count",
+        "eviction_rate"
+      ],
+      "constant_within_year_columns": [
+        "eviction_count",
+        "eviction_rate",
+        "zillow_rent_index",
+        "covid_year"
+      ],
+      "rent_burden_30plus_contains_target_numerator": true,
+      "corr_30plus_vs_target_same_year": 0.9118,
+      "target_exactly_0": 487,
+      "target_exactly_1": 3,
+      "target_missing": 0,
+      "rows_renter_hh_zero": 433,
+      "rows_renter_hh_below_200": 514,
+      "target_value_when_no_renters": [
+        0.0
+      ],
+      "persistence_r2_all_years": 0.9002,
+      "persistence_r2_by_transition": {
+        "2012->2013": {
+          "r2": 0.9729,
+          "n": 222
+        },
+        "2013->2014": {
+          "r2": 0.9116,
+          "n": 222
+        },
+        "2014->2015": {
+          "r2": 0.8955,
+          "n": 222
+        },
+        "2015->2016": {
+          "r2": 0.9761,
+          "n": 222
+        },
+        "2016->2017": {
+          "r2": 0.9754,
+          "n": 222
+        },
+        "2017->2018": {
+          "r2": 0.6835,
+          "n": 222
+        },
+        "2018->2019": {
+          "r2": 0.6714,
+          "n": 222
+        },
+        "2019->2020": {
+          "r2": 0.9457,
+          "n": 222
+        },
+        "2020->2021": {
+          "r2": 0.9768,
+          "n": 238
+        },
+        "2021->2022": {
+          "r2": 0.9822,
+          "n": 238
+        }
+      },
+      "lag_columns_match_previous_year": {
+        "median_hh_income_lag1": true,
+        "renter_median_income_lag1": true,
+        "unemployment_rate_lag1": true,
+        "rent_burden_30plus_pct_lag1": true,
+        "vacancy_rate_lag1": true,
+        "median_gross_rent_lag1": true
+      }
+    },
+    "tract_vintage_join": {
+      "2012": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2013": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2014": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2015": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2016": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2017": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2018": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2019": {
+        "n_tracts": 2057,
+        "share_geoid_in_2020_crosswalk": 0.9431
+      },
+      "2020": {
+        "n_tracts": 2201,
+        "share_geoid_in_2020_crosswalk": 1.0
+      },
+      "2021": {
+        "n_tracts": 2201,
+        "share_geoid_in_2020_crosswalk": 1.0
+      },
+      "2022": {
+        "n_tracts": 2201,
+        "share_geoid_in_2020_crosswalk": 1.0
+      }
+    },
+    "evictions_file": {
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "key_looks_like_nta_code": false,
+      "key_examples": [
+        "Allerton-Pelham Gardens",
+        "Allerton-Pelham Gardens",
+        "Allerton-Pelham Gardens"
+      ],
+      "keys_matching_panel_codes": 0
+    },
+    "reported_results_previous_study": {
+      "published_lightgbm_test_r2": 0.9302,
+      "published_lightgbm_test_rmse": 0.03372,
+      "published_lightgbm_test_mae": 0.0185,
+      "superseded_manuscript_lightgbm_test_r2": 0.9258,
+      "superseded_readme_lightgbm_test_r2": 0.9214
+    }
+  },
+  "legacy_audit_residential": {
+    "n_units": 181,
+    "rows_per_year": {
+      "2012": 180,
+      "2013": 180,
+      "2014": 180,
+      "2015": 180,
+      "2016": 180,
+      "2017": 180,
+      "2018": 180,
+      "2019": 180,
+      "2020": 182,
+      "2021": 182,
+      "2022": 182
+    },
+    "duplicate_unit_years": 11,
+    "target_exactly_0": 0,
+    "target_exactly_1": 0,
+    "rows_renter_hh_zero": 0,
+    "persistence_r2_all_years": 0.9098,
+    "persistence_r2_by_transition": {
+      "2012->2013": {
+        "r2": 0.8983,
+        "n": 178
+      },
+      "2013->2014": {
+        "r2": 0.9171,
+        "n": 178
+      },
+      "2014->2015": {
+        "r2": 0.9346,
+        "n": 178
+      },
+      "2015->2016": {
+        "r2": 0.9064,
+        "n": 178
+      },
+      "2016->2017": {
+        "r2": 0.92,
+        "n": 178
+      },
+      "2017->2018": {
+        "r2": 0.9493,
+        "n": 178
+      },
+      "2018->2019": {
+        "r2": 0.9056,
+        "n": 178
+      },
+      "2019->2020": {
+        "r2": 0.8523,
+        "n": 178
+      },
+      "2020->2021": {
+        "r2": 0.8844,
+        "n": 180
+      },
+      "2021->2022": {
+        "r2": 0.91,
+        "n": 180
+      }
+    }
+  },
+  "boundaries": {
+    "nta2020": {
+      "n_features": 262,
+      "columns": [
+        "shape_area",
+        "ntaname",
+        "cdtaname",
+        "shape_leng",
+        "boroname",
+        "ntatype",
+        "nta2020",
+        "borocode",
+        "countyfips",
+        "ntaabbrev",
+        "cdta2020"
+      ],
+      "crs": "EPSG:4326",
+      "invalid_geometries": 0,
+      "by_borough": {
+        "Queens": 82,
+        "Brooklyn": 69,
+        "Bronx": 50,
+        "Manhattan": 38,
+        "Staten Island": 23
+      },
+      "by_type": {
+        "0 (residential)": 197,
+        "9 (park/open space)": 40,
+        "7 (cemetery)": 14,
+        "6 (special-use (military, Navy Yard, UN, rail yards))": 8,
+        "8 (airport)": 2,
+        "5 (correctional (Rikers Island))": 1
+      },
+      "area_km2": {
+        "min": 0.059,
+        "p10": 0.813,
+        "median": 2.29,
+        "p90": 5.715,
+        "max": 19.439
+      }
+    },
+    "legacy_panel_match": {
+      "panel_codes": 239,
+      "panel_codes_found_in_2020_ntas": 239,
+      "panel_codes_not_in_2020_ntas": [],
+      "panel_codes_by_nta_type": {
+        "0": 181,
+        "9": 34,
+        "7": 14,
+        "6": 7,
+        "8": 2,
+        "5": 1
+      },
+      "study_area_2020_ntas_absent_from_panel": [],
+      "absent_by_type": {},
+      "conclusion": "Panel identifiers are 2020 NTA codes"
+    },
+    "tract_crosswalk": {
+      "n_2010_tracts_in_study_area": 2057,
+      "n_2010_tracts_mapped_via_relationship_file": 2055,
+      "n_2010_tracts_split_across_multiple_ntas": 91,
+      "n_2020_tracts_in_equivalency": 2327,
+      "legacy_2010_vintage_tracts": 2057,
+      "share_matched_by_naive_geoid_join": 0.9431,
+      "share_matched_via_relationship_file": 0.999,
+      "output": "/Users/rahmanazizur/Desktop/UrbanVision /data/processed/crosswalk_tract2010_nta2020.csv"
+    }
+  },
+  "patches": {
+    "naip": {
+      "source": "naip",
+      "footprint_m": 224.0,
+      "n_ntas": 181,
+      "n_patches": 3591,
+      "patches_per_nta": {
+        "min": 11,
+        "median": 20.0,
+        "max": 20
+      },
+      "ntas_below_target": 7,
+      "fallback_centre_patches": 0,
+      "overlapping_pairs": 0
+    },
+    "sentinel2": {
+      "source": "sentinel2",
+      "footprint_m": 640.0,
+      "n_ntas": 181,
+      "n_patches": 1176,
+      "patches_per_nta": {
+        "min": 1,
+        "median": 6.0,
+        "max": 18
+      },
+      "ntas_below_target": 181,
+      "fallback_centre_patches": 1,
+      "overlapping_pairs": 2
+    }
+  },
+  "temporal_overlap": {
+    "label_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "label_source": "legacy panel",
+    "imagery_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "imagery_source": "config (proposed, NOT yet verified)",
+    "eligible_input_years_t": [
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "n_transitions": 4
+  },
+  "acs_legacy_comparison": null
+}

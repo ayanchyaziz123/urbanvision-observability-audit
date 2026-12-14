@@ -1,0 +1,701 @@
+{
+  "protocol": "primary",
+  "evaluation": {
+    "protocol": "primary",
+    "first_t": 2014,
+    "temporal": {
+      "val_t": [
+        2021
+      ],
+      "test_t": [
+        2022,
+        2023
+      ]
+    },
+    "rolling_first_test": 2017,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interval_level": 0.9
+  },
+  "n_features": 58,
+  "features": [
+    "acs_age_years",
+    "rent_burden_50plus_pct_v",
+    "rent_burden_50plus_pct_vm1",
+    "rent_burden_50plus_pct_d1",
+    "rent_burden_50plus_pct_computed_v",
+    "rent_burden_50plus_pct_computed_vm1",
+    "rent_burden_50plus_pct_computed_d1",
+    "rent_burden_30plus_pct_v",
+    "rent_burden_30plus_pct_vm1",
+    "rent_burden_30plus_pct_d1",
+    "vacancy_rate_v",
+    "vacancy_rate_vm1",
+    "vacancy_rate_d1",
+    "renter_share_v",
+    "renter_share_vm1",
+    "renter_share_d1",
+    "unemployment_rate_v",
+    "unemployment_rate_vm1",
+    "unemployment_rate_d1",
+    "transit_commute_rate_v",
+    "transit_commute_rate_vm1",
+    "transit_commute_rate_d1",
+    "renter_severe_crowding_rate_v",
+    "renter_severe_crowding_rate_vm1",
+    "renter_severe_crowding_rate_d1",
+    "renter_income_ratio_v",
+    "renter_income_ratio_vm1",
+    "renter_income_ratio_d1",
+    "rent_to_income_v",
+    "rent_to_income_vm1",
+    "rent_to_income_d1",
+    "median_hh_income_wavg_v",
+    "median_hh_income_wavg_vm1",
+    "median_hh_income_wavg_d1",
+    "renter_median_income_wavg_v",
+    "renter_median_income_wavg_vm1",
+    "renter_median_income_wavg_d1",
+    "median_gross_rent_wavg_v",
+    "median_gross_rent_wavg_vm1",
+    "median_gross_rent_wavg_d1",
+    "gini_coefficient_wavg_v",
+    "gini_coefficient_wavg_vm1",
+    "gini_coefficient_wavg_d1",
+    "renter_hh_total_v",
+    "renter_hh_total_vm1",
+    "renter_hh_total_d1",
+    "population_v",
+    "population_vm1",
+    "population_d1",
+    "eviction_rate_t",
+    "eviction_rate_tm1",
+    "zori_t",
+    "zori_coverage_t",
+    "zori_tm1",
+    "zori_coverage_tm1",
+    "zori_growth",
+    "logit_y_v",
+    "logit_y_d1"
+  ],
+  "summary": [
+    {
+      "split": "lobo",
+      "model": "persistence",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": 0.0,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.04342,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02823,
+      "rmse_sd": 0.0,
+      "mae": 0.02185,
+      "mae_sd": 0.0,
+      "r2_level": 0.79797,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "lobo",
+      "model": "ar_change",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.04933,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.09489,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02891,
+      "rmse_sd": 0.0,
+      "mae": 0.02204,
+      "mae_sd": 0.0,
+      "r2_level": 0.788,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "lobo",
+      "model": "drift",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.08154,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.1285,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02935,
+      "rmse_sd": 0.0,
+      "mae": 0.02285,
+      "mae_sd": 0.0,
+      "r2_level": 0.7815,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "lobo",
+      "model": "ridge",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.3511,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.40975,
+      "r2_change_sd": 0.0,
+      "rmse": 0.03281,
+      "rmse_sd": 0.0,
+      "mae": 0.02537,
+      "mae_sd": 0.0,
+      "r2_level": 0.72704,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "lobo",
+      "model": "lgbm_change",
+      "n": 362,
+      "seeds": 5,
+      "skill_vs_persistence": -0.44913,
+      "skill_vs_persistence_sd": 0.0272,
+      "r2_change": -0.51204,
+      "r2_change_sd": 0.02838,
+      "rmse": 0.03398,
+      "rmse_sd": 0.00032,
+      "mae": 0.02692,
+      "mae_sd": 0.00027,
+      "r2_level": 0.70723,
+      "r2_level_sd": 0.00549
+    },
+    {
+      "split": "lobo",
+      "model": "lgbm_level",
+      "n": 362,
+      "seeds": 5,
+      "skill_vs_persistence": -0.47304,
+      "skill_vs_persistence_sd": 0.00789,
+      "r2_change": -0.53699,
+      "r2_change_sd": 0.00823,
+      "rmse": 0.03426,
+      "rmse_sd": 9e-05,
+      "mae": 0.02762,
+      "mae_sd": 0.00013,
+      "r2_level": 0.7024,
+      "r2_level_sd": 0.00159
+    },
+    {
+      "split": "rolling",
+      "model": "ar_change",
+      "n": 1267,
+      "seeds": 1,
+      "skill_vs_persistence": 0.04357,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": 0.0307,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02872,
+      "rmse_sd": 0.0,
+      "mae": 0.02207,
+      "mae_sd": 0.0,
+      "r2_level": 0.80259,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "rolling",
+      "model": "persistence",
+      "n": 1267,
+      "seeds": 1,
+      "skill_vs_persistence": 0.0,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.01346,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02936,
+      "rmse_sd": 0.0,
+      "mae": 0.02264,
+      "mae_sd": 0.0,
+      "r2_level": 0.7936,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "rolling",
+      "model": "drift",
+      "n": 1267,
+      "seeds": 1,
+      "skill_vs_persistence": -0.00502,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.01855,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02944,
+      "rmse_sd": 0.0,
+      "mae": 0.02275,
+      "mae_sd": 0.0,
+      "r2_level": 0.79256,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "rolling",
+      "model": "ridge",
+      "n": 1267,
+      "seeds": 1,
+      "skill_vs_persistence": -0.02901,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.04286,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02979,
+      "rmse_sd": 0.0,
+      "mae": 0.02278,
+      "mae_sd": 0.0,
+      "r2_level": 0.78761,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "rolling",
+      "model": "lgbm_change",
+      "n": 1267,
+      "seeds": 5,
+      "skill_vs_persistence": -0.04837,
+      "skill_vs_persistence_sd": 0.01783,
+      "r2_change": -0.06248,
+      "r2_change_sd": 0.01807,
+      "rmse": 0.03006,
+      "rmse_sd": 0.00026,
+      "mae": 0.02332,
+      "mae_sd": 0.00024,
+      "r2_level": 0.78362,
+      "r2_level_sd": 0.00368
+    },
+    {
+      "split": "rolling",
+      "model": "lgbm_level",
+      "n": 1267,
+      "seeds": 5,
+      "skill_vs_persistence": -0.05987,
+      "skill_vs_persistence_sd": 0.00681,
+      "r2_change": -0.07414,
+      "r2_change_sd": 0.0069,
+      "rmse": 0.03023,
+      "rmse_sd": 0.0001,
+      "mae": 0.02368,
+      "mae_sd": 7e-05,
+      "r2_level": 0.78124,
+      "r2_level_sd": 0.00141
+    },
+    {
+      "split": "temporal",
+      "model": "persistence",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": 0.0,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.04342,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02823,
+      "rmse_sd": 0.0,
+      "mae": 0.02185,
+      "mae_sd": 0.0,
+      "r2_level": 0.79797,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "temporal",
+      "model": "ar_change",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.04038,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.08555,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02879,
+      "rmse_sd": 0.0,
+      "mae": 0.02202,
+      "mae_sd": 0.0,
+      "r2_level": 0.78981,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "temporal",
+      "model": "drift",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.08652,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.13369,
+      "r2_change_sd": 0.0,
+      "rmse": 0.02942,
+      "rmse_sd": 0.0,
+      "mae": 0.02293,
+      "mae_sd": 0.0,
+      "r2_level": 0.78049,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "temporal",
+      "model": "ridge",
+      "n": 362,
+      "seeds": 1,
+      "skill_vs_persistence": -0.28442,
+      "skill_vs_persistence_sd": 0.0,
+      "r2_change": -0.34018,
+      "r2_change_sd": 0.0,
+      "rmse": 0.03199,
+      "rmse_sd": 0.0,
+      "mae": 0.02486,
+      "mae_sd": 0.0,
+      "r2_level": 0.74051,
+      "r2_level_sd": 0.0
+    },
+    {
+      "split": "temporal",
+      "model": "lgbm_level",
+      "n": 362,
+      "seeds": 5,
+      "skill_vs_persistence": -0.4928,
+      "skill_vs_persistence_sd": 0.05442,
+      "r2_change": -0.55761,
+      "r2_change_sd": 0.05679,
+      "rmse": 0.03448,
+      "rmse_sd": 0.00063,
+      "mae": 0.02786,
+      "mae_sd": 0.00064,
+      "r2_level": 0.69841,
+      "r2_level_sd": 0.011
+    },
+    {
+      "split": "temporal",
+      "model": "lgbm_change",
+      "n": 362,
+      "seeds": 5,
+      "skill_vs_persistence": -0.72143,
+      "skill_vs_persistence_sd": 0.07681,
+      "r2_change": -0.79616,
+      "r2_change_sd": 0.08015,
+      "rmse": 0.03703,
+      "rmse_sd": 0.00083,
+      "mae": 0.03021,
+      "mae_sd": 0.00088,
+      "r2_level": 0.65222,
+      "r2_level_sd": 0.01552
+    }
+  ],
+  "temporal_by_test_year": {
+    "ar_change": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": 0.0082,
+        "r2_change": 0.0026,
+        "rmse": 0.0275,
+        "mae": 0.0208,
+        "r2_level": 0.8081
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.085,
+        "r2_change": -0.2156,
+        "rmse": 0.03,
+        "mae": 0.0232,
+        "r2_level": 0.7699
+      }
+    },
+    "drift": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.0424,
+        "r2_change": -0.0483,
+        "rmse": 0.0282,
+        "mae": 0.0219,
+        "r2_level": 0.7983
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.127,
+        "r2_change": -0.2626,
+        "rmse": 0.0306,
+        "mae": 0.024,
+        "r2_level": 0.761
+      }
+    },
+    "lgbm_change": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.3055,
+        "r2_change": -0.3129,
+        "rmse": 0.0316,
+        "mae": 0.0254,
+        "r2_level": 0.7474
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.9555,
+        "r2_change": -1.1908,
+        "rmse": 0.0403,
+        "mae": 0.0332,
+        "r2_level": 0.5853
+      }
+    },
+    "lgbm_level": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.1946,
+        "r2_change": -0.2014,
+        "rmse": 0.0302,
+        "mae": 0.0246,
+        "r2_level": 0.7689
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.7852,
+        "r2_change": -1.0,
+        "rmse": 0.0385,
+        "mae": 0.0314,
+        "r2_level": 0.6214
+      }
+    },
+    "persistence": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": 0.0,
+        "r2_change": -0.0057,
+        "rmse": 0.0276,
+        "mae": 0.0214,
+        "r2_level": 0.8066
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": 0.0,
+        "r2_change": -0.1203,
+        "rmse": 0.0288,
+        "mae": 0.0223,
+        "r2_level": 0.7879
+      }
+    },
+    "ridge": {
+      "2022": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.1055,
+        "r2_change": -0.1118,
+        "rmse": 0.029,
+        "mae": 0.0224,
+        "r2_level": 0.7861
+      },
+      "2023": {
+        "n": 181.0,
+        "skill_vs_persistence": -0.4488,
+        "r2_change": -0.6231,
+        "rmse": 0.0347,
+        "mae": 0.0273,
+        "r2_level": 0.6927
+      }
+    }
+  },
+  "rolling_skill_by_year": {
+    "ar_change/2017": {
+      "mean": 0.012,
+      "sd": 0.0
+    },
+    "ar_change/2018": {
+      "mean": 0.096,
+      "sd": 0.0
+    },
+    "ar_change/2019": {
+      "mean": 0.1022,
+      "sd": 0.0
+    },
+    "ar_change/2020": {
+      "mean": 0.0603,
+      "sd": 0.0
+    },
+    "ar_change/2021": {
+      "mean": 0.0766,
+      "sd": 0.0
+    },
+    "ar_change/2022": {
+      "mean": 0.0082,
+      "sd": 0.0
+    },
+    "ar_change/2023": {
+      "mean": -0.0824,
+      "sd": 0.0
+    },
+    "drift/2017": {
+      "mean": -0.0197,
+      "sd": 0.0
+    },
+    "drift/2018": {
+      "mean": 0.0344,
+      "sd": 0.0
+    },
+    "drift/2019": {
+      "mean": 0.0513,
+      "sd": 0.0
+    },
+    "drift/2020": {
+      "mean": 0.0192,
+      "sd": 0.0
+    },
+    "drift/2021": {
+      "mean": 0.0189,
+      "sd": 0.0
+    },
+    "drift/2022": {
+      "mean": -0.0424,
+      "sd": 0.0
+    },
+    "drift/2023": {
+      "mean": -0.1225,
+      "sd": 0.0
+    },
+    "lgbm_change/2017": {
+      "mean": -0.0346,
+      "sd": 0.0227
+    },
+    "lgbm_change/2018": {
+      "mean": 0.0491,
+      "sd": 0.0265
+    },
+    "lgbm_change/2019": {
+      "mean": 0.158,
+      "sd": 0.0084
+    },
+    "lgbm_change/2020": {
+      "mean": 0.0591,
+      "sd": 0.0088
+    },
+    "lgbm_change/2021": {
+      "mean": 0.063,
+      "sd": 0.0111
+    },
+    "lgbm_change/2022": {
+      "mean": -0.3855,
+      "sd": 0.0716
+    },
+    "lgbm_change/2023": {
+      "mean": -0.3662,
+      "sd": 0.0822
+    },
+    "lgbm_level/2017": {
+      "mean": -0.2901,
+      "sd": 0.0224
+    },
+    "lgbm_level/2018": {
+      "mean": -0.0708,
+      "sd": 0.0235
+    },
+    "lgbm_level/2019": {
+      "mean": 0.057,
+      "sd": 0.0168
+    },
+    "lgbm_level/2020": {
+      "mean": 0.0461,
+      "sd": 0.0126
+    },
+    "lgbm_level/2021": {
+      "mean": 0.1323,
+      "sd": 0.0039
+    },
+    "lgbm_level/2022": {
+      "mean": -0.2145,
+      "sd": 0.0537
+    },
+    "lgbm_level/2023": {
+      "mean": -0.3245,
+      "sd": 0.0126
+    },
+    "persistence/2017": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2018": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2019": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2020": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2021": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2022": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "persistence/2023": {
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "ridge/2017": {
+      "mean": 0.0029,
+      "sd": 0.0
+    },
+    "ridge/2018": {
+      "mean": 0.1411,
+      "sd": 0.0
+    },
+    "ridge/2019": {
+      "mean": 0.1403,
+      "sd": 0.0
+    },
+    "ridge/2020": {
+      "mean": 0.0206,
+      "sd": 0.0
+    },
+    "ridge/2021": {
+      "mean": 0.0145,
+      "sd": 0.0
+    },
+    "ridge/2022": {
+      "mean": -0.1055,
+      "sd": 0.0
+    },
+    "ridge/2023": {
+      "mean": -0.4312,
+      "sd": 0.0
+    }
+  },
+  "fit_info": {
+    "persistence/seed0": {},
+    "drift/seed0": {},
+    "ar_change/seed0": {
+      "coef": {
+        "logit_y_v": -0.0627,
+        "logit_y_d1": 0.1821,
+        "acs_age_years": 0.0
+      }
+    },
+    "ridge/seed0": {
+      "alpha": 100.0
+    },
+    "lgbm_change/seed0": {
+      "best_iteration": 1995
+    },
+    "lgbm_change/seed1": {
+      "best_iteration": 1996
+    },
+    "lgbm_change/seed2": {
+      "best_iteration": 1999
+    },
+    "lgbm_change/seed3": {
+      "best_iteration": 2000
+    },
+    "lgbm_change/seed4": {
+      "best_iteration": 1997
+    },
+    "lgbm_level/seed0": {
+      "best_iteration": 1993
+    },
+    "lgbm_level/seed1": {
+      "best_iteration": 1992
+    },
+    "lgbm_level/seed2": {
+      "best_iteration": 1986
+    },
+    "lgbm_level/seed3": {
+      "best_iteration": 1994
+    },
+    "lgbm_level/seed4": {
+      "best_iteration": 1995
+    }
+  },
+  "note": "Newly evaluated forecasting results. Not comparable to the published same-year R^2 (0.9302)."
+}

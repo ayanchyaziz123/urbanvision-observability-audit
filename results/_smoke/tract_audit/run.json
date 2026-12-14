@@ -1,0 +1,34 @@
+{
+  "targets": {
+    "log_housing_density": {
+      "n_rows": 3544,
+      "n_tracts": 1773,
+      "reliability": 0.9872511661684571,
+      "covariates": [
+        "vacancy_rate",
+        "renter_share",
+        "unemployment_rate",
+        "transit_commute_rate",
+        "renter_severe_crowding_rate",
+        "log_median_income",
+        "log_renter_median_income",
+        "log_median_gross_rent",
+        "log_median_contract_rent",
+        "gini_coefficient",
+        "rent_to_income",
+        "poverty_rate",
+        "bachelors_plus"
+      ],
+      "class": "physical"
+    }
+  },
+  "encoders": [
+    "dinov2-small"
+  ],
+  "schemes": [
+    "cluster"
+  ],
+  "B": 50,
+  "n_clusters": 10,
+  "seconds": 29
+}

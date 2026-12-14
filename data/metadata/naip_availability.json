@@ -1,0 +1,184 @@
+{
+  "collection": "USDA/NAIP/DOQQ",
+  "probed": "2026-12-14T03:09:58",
+  "years": {
+    "2006": {
+      "n_doqq": 39,
+      "first_date": "2006-07-31",
+      "last_date": "2006-08-05",
+      "n_distinct_dates": 4,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "R"
+      ]
+    },
+    "2008": {
+      "n_doqq": 6,
+      "first_date": "2008-08-17",
+      "last_date": "2008-08-17",
+      "n_distinct_dates": 1,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "R"
+      ]
+    },
+    "2009": {
+      "n_doqq": 34,
+      "first_date": "2009-05-21",
+      "last_date": "2009-05-21",
+      "n_distinct_dates": 1,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "R"
+      ]
+    },
+    "2010": {
+      "n_doqq": 5,
+      "first_date": "2010-07-31",
+      "last_date": "2010-07-31",
+      "n_distinct_dates": 1,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2011": {
+      "n_doqq": 33,
+      "first_date": "2011-07-05",
+      "last_date": "2011-07-10",
+      "n_distinct_dates": 2,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2013": {
+      "n_doqq": 38,
+      "first_date": "2013-06-22",
+      "last_date": "2013-08-02",
+      "n_distinct_dates": 2,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2015": {
+      "n_doqq": 38,
+      "first_date": "2015-05-22",
+      "last_date": "2015-07-29",
+      "n_distinct_dates": 4,
+      "scales_m": [
+        0.5,
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2017": {
+      "n_doqq": 38,
+      "first_date": "2017-07-19",
+      "last_date": "2017-09-10",
+      "n_distinct_dates": 4,
+      "scales_m": [
+        1.0
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2019": {
+      "n_doqq": 33,
+      "first_date": "2019-08-09",
+      "last_date": "2019-09-17",
+      "n_distinct_dates": 3,
+      "scales_m": [
+        0.6
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2021": {
+      "n_doqq": 33,
+      "first_date": "2021-10-01",
+      "last_date": "2021-11-05",
+      "n_distinct_dates": 2,
+      "scales_m": [
+        0.6
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2022": {
+      "n_doqq": 38,
+      "first_date": "2022-07-10",
+      "last_date": "2022-09-15",
+      "n_distinct_dates": 3,
+      "scales_m": [
+        0.6
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    },
+    "2023": {
+      "n_doqq": 5,
+      "first_date": "2023-08-20",
+      "last_date": "2023-09-01",
+      "n_distinct_dates": 2,
+      "scales_m": [
+        0.3
+      ],
+      "bands": [
+        "B",
+        "G",
+        "N",
+        "R"
+      ]
+    }
+  }
+}

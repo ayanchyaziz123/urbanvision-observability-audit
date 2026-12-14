@@ -1,0 +1,16 @@
+{
+  "year": 2019,
+  "n_residential": 181,
+  "outcome_missing": 0,
+  "evictions_points": 15857,
+  "evictions_in_study_ntas": 15368,
+  "evictions_rate_median": 6.035390670162374,
+  "zori_zips_covered": 79,
+  "ntas_zero_zori_coverage": 65,
+  "ntas_full_zori_coverage": 54,
+  "zero_zori_by_borough": {
+    "Bronx": 23,
+    "Brooklyn": 7,
+    "Queens": 35
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "panel": {
+    "rows_per_year": {
+      "2012": 224,
+      "2013": 224,
+      "2014": 224,
+      "2015": 224,
+      "2016": 224,
+      "2017": 224,
+      "2018": 224,
+      "2019": 224,
+      "2020": 240,
+      "2021": 240,
+      "2022": 240
+    },
+    "n_units": 239,
+    "units_with_all_years": 223,
+    "units_with_missing_years": 16,
+    "units_per_borough": {
+      "Bronx": 50,
+      "Brooklyn": 69,
+      "Manhattan": 39,
+      "Queens": 82
+    },
+    "duplicate_unit_years": 11,
+    "all_zero_columns": [
+      "eviction_count",
+      "eviction_rate"
+    ],
+    "constant_within_year_columns": [
+      "eviction_count",
+      "eviction_rate",
+      "zillow_rent_index",
+      "covid_year"
+    ],
+    "rent_burden_30plus_contains_target_numerator": true,
+    "corr_30plus_vs_target_same_year": 0.9118,
+    "target_exactly_0": 487,
+    "target_exactly_1": 3,
+    "target_missing": 0,
+    "rows_renter_hh_zero": 433,
+    "rows_renter_hh_below_200": 514,
+    "target_value_when_no_renters": [
+      0.0
+    ],
+    "persistence_r2_all_years": 0.9002,
+    "persistence_r2_by_transition": {
+      "2012->2013": {
+        "r2": 0.9729,
+        "n": 222
+      },
+      "2013->2014": {
+        "r2": 0.9116,
+        "n": 222
+      },
+      "2014->2015": {
+        "r2": 0.8955,
+        "n": 222
+      },
+      "2015->2016": {
+        "r2": 0.9761,
+        "n": 222
+      },
+      "2016->2017": {
+        "r2": 0.9754,
+        "n": 222
+      },
+      "2017->2018": {
+        "r2": 0.6835,
+        "n": 222
+      },
+      "2018->2019": {
+        "r2": 0.6714,
+        "n": 222
+      },
+      "2019->2020": {
+        "r2": 0.9457,
+        "n": 222
+      },
+      "2020->2021": {
+        "r2": 0.9768,
+        "n": 238
+      },
+      "2021->2022": {
+        "r2": 0.9822,
+        "n": 238
+      }
+    },
+    "lag_columns_match_previous_year": {
+      "median_hh_income_lag1": true,
+      "renter_median_income_lag1": true,
+      "unemployment_rate_lag1": true,
+      "rent_burden_30plus_pct_lag1": true,
+      "vacancy_rate_lag1": true,
+      "median_gross_rent_lag1": true
+    }
+  },
+  "tract_vintage_join": {
+    "2012": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2013": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2014": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2015": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2016": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2017": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2018": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2019": {
+      "n_tracts": 2057,
+      "share_geoid_in_2020_crosswalk": 0.9431
+    },
+    "2020": {
+      "n_tracts": 2201,
+      "share_geoid_in_2020_crosswalk": 1.0
+    },
+    "2021": {
+      "n_tracts": 2201,
+      "share_geoid_in_2020_crosswalk": 1.0
+    },
+    "2022": {
+      "n_tracts": 2201,
+      "share_geoid_in_2020_crosswalk": 1.0
+    }
+  },
+  "evictions_file": {
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "key_looks_like_nta_code": false,
+    "key_examples": [
+      "Allerton-Pelham Gardens",
+      "Allerton-Pelham Gardens",
+      "Allerton-Pelham Gardens"
+    ],
+    "keys_matching_panel_codes": 0
+  },
+  "reported_results_previous_study": {
+    "published_lightgbm_test_r2": 0.9302,
+    "published_lightgbm_test_rmse": 0.03372,
+    "published_lightgbm_test_mae": 0.0185,
+    "superseded_manuscript_lightgbm_test_r2": 0.9258,
+    "superseded_readme_lightgbm_test_r2": 0.9214
+  }
+}

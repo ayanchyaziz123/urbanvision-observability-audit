@@ -1,0 +1,430 @@
+% =====================================================================
+%  UrbanVision manuscript (DRAFT)
+%
+%  STATUS: Introduction, data, audit, method and protocol are written.
+%  The model has NOT been trained yet. Every experimental result is a
+%  red \pending{} marker. Do not replace a marker with a number that
+%  was not produced by train.py / evaluate.py on the real data.
+%  Synthetic smoke-test outputs are never results.
+%
+%  Numbers in this draft that ARE real (computed by the collection
+%  pipeline from the legacy panel and downloaded sources) are tagged
+%  in comments with  % [R]  and can be regenerated with
+%    python -m src.data_collection.run_all
+%
+%  Build:  tectonic main.tex     (or: latexmk -pdf main.tex)
+%  For submission, move the body into the target journal's class
+%  (e.g. Springer Nature sn-jnl).
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\usepackage{authblk}
+\renewcommand\Affilfont{\small}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\sisetup{group-separator={,},group-minimum-digits=4}
+
+% ---- draft markers -------------------------------------------------
+\newcommand{\pending}[1]{\textcolor{red}{\textbf{[PENDING: #1]}}}
+\newcommand{\pend}{\textcolor{red}{\textbf{--}}}  % empty result cell
+\newcommand{\todo}[1]{\textcolor{orange!80!black}{\textbf{[TODO: #1]}}}
+
+\newcommand{\yhat}{\hat{y}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{UrbanVision: Explainable, Reliability-Aware Multimodal Geospatial Learning
+for Neighbourhood-Level Housing Affordability Forecasting}
+
+\author[1]{Azizur Rahman\thanks{Corresponding author: azizurusa22@gmail.com. ORCID: \href{https://orcid.org/0009-0007-6945-6953}{0009-0007-6945-6953}}}
+\author[2]{Nakib Uddin Ahmed}
+\author[3]{Kadirur Rahman Chowdhury}
+\author[4]{Mehjabin Ferdous}
+\author[5]{J.S. Jannatun Nayema}
+\author[6]{Md. Shahadat Hossain}
+\author[7]{Akhlak Uz Zaman}
+\affil[1]{Department of Computer Technology (CAPS), Indiana Wesleyan University, Marion, IN 46953, USA}
+\affil[2]{Department of Information Technology, Shahjalal University of Science and Technology, University Avenue, Sylhet-3114, Bangladesh}
+\affil[3]{Birmingham City Business School, Faculty of Business, Law and Social Sciences, Birmingham City University, Birmingham B4 7BD, UK}
+\affil[4]{MPH, St.\ Francis College, 179 Livingston St, Brooklyn, NY 11201, USA}
+\affil[5]{MPH, St.\ Francis College, 179 Livingston St, Brooklyn, NY 11201, USA}
+\affil[6]{Department of Computer Science and Engineering, Metropolitan University, Bateshwar, Sylhet-3104, Bangladesh}
+\affil[7]{Department of Computer Science and Engineering, Metropolitan University, Bateshwar, Sylhet-3104, Bangladesh}
+
+\date{\textcolor{red}{Draft --- experimental results pending}}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Forecasting where severe rent burden will rise is a planning problem with a built-in delay: the American Community Survey (ACS) 5-year estimates that define the outcome are published about a year after their reference period, and consecutive vintages share four of their five survey years. We present UrbanVision, a framework that forecasts the share of renter households paying at least 50\% of income on housing one year ahead for New York City Neighbourhood Tabulation Areas (NTAs). It combines dated aerial and satellite image patches encoded by a frozen self-supervised vision model, optional street-level imagery, and socioeconomic indicators restricted to values published before the forecast date. A reliability-aware fusion module gates each modality by its availability, image quality and observation age. A graph attention layer propagates information between adjacent neighbourhoods inductively, a temporal module summarises each neighbourhood's history, and a bounded regression head is paired with conformal prediction intervals.
+
+Before modelling, we audited the panel used in our earlier ensemble-learning study~\citep{rahman_prior}. We found an eviction feature that is zero in every row because of a failed join, a citywide rent index that acts as a year indicator, 58 non-residential NTAs whose undefined targets were recorded as zero, and a leading predictor that contains the target's numerator. Most importantly, on the same 2021--2022 test set, a persistence forecast that simply carries last year's value forward reaches $R^2 = 0.979$ (RMSE 0.018), higher than the published LightGBM test $R^2$ of 0.9302 (RMSE 0.034). Therefore level-$R^2$ is not an informative measure of forecasting skill for this outcome. We therefore evaluate all models by their skill relative to persistence and by their accuracy on the year-to-year change, under temporal, spatial and leave-one-borough-out splits. \pending{one-sentence summary of main results, once evaluate.py has been run}
+\end{abstract}
+
+\noindent\textbf{Keywords:} housing affordability; rent burden; multimodal learning; satellite imagery; graph neural networks; conformal prediction; explainable AI; New York City
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Severe rent burden, defined as a renter household spending at least half of its income on gross rent, is among the most direct indicators of housing distress in New York City. Planning agencies and community organisations need to know \emph{where it is likely to rise next}, not only where it is high today. The official statistic, however, arrives late. ACS 5-year estimates for reference year $t$ are typically released around December of year $t+1$, and each estimate pools five years of survey responses. Any forecasting system therefore has to work with socioeconomic information that is already one to two years old when a decision is made.
+
+Remote sensing offers information that is timelier and spatially complete. Satellite and aerial imagery has been used to estimate economic well-being where survey data are sparse~\citep{jean2016poverty}, and self-supervised vision foundation models such as DINOv2~\citep{oquab2023dinov2} now provide general-purpose image representations without task-specific labels. Whether such imagery carries information about \emph{changes} in rent burden, beyond what lagged survey data already contain, is an open and testable question. Rent burden is a ratio of rent to renter income, and neither quantity is directly visible from above.
+
+Our earlier study~\citep{rahman_prior} modelled NTA-level rent burden with gradient-boosted ensembles on a 2012--2022 panel and reported a LightGBM test $R^2$ of 0.9302 on 2021--2022. In preparing the present work we re-audited that panel and its design (\cref{sec:audit}). The audit changes how the forecasting task must be framed. In particular, it shows that a naïve persistence forecast is a very strong benchmark that must be beaten explicitly.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{A leakage-controlled forecasting protocol} for ACS-based outcomes. It admits a socioeconomic input only if it had been published before the forecast cutoff, and evaluates models by skill over persistence and by accuracy on year-to-year change (\cref{sec:protocol}).
+  \item \textbf{A reproducible audit of a published NTA-level panel}, documenting join failures, non-residential units, duplicated units, tract-vintage misalignment and target leakage, together with corrected data (\cref{sec:audit}).
+  \item \textbf{UrbanVision}, a multimodal architecture whose fusion step is explicitly aware of modality availability, image quality and observation age. It combines frozen image embeddings, release-aware socioeconomic features, inductive spatial graph attention, temporal aggregation and calibrated intervals (\cref{sec:method}).
+  \item \textbf{An evaluation of whether imagery adds forecasting skill} beyond persistence and tabular baselines, through modality ablation, robustness to missing or stale inputs, perturbation-based explanations and spatial residual analysis (\cref{sec:results}). \pending{state finding}
+\end{enumerate}
+\Cref{fig:framework} summarises the framework.
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/framework.pdf}
+  \caption{UrbanVision framework. Dated image patches and optional street views are encoded by a frozen vision encoder; release-aware socioeconomic variables by a tabular encoder. A reliability-aware fusion module gates the modalities, a spatial graph attention layer and a temporal module produce a one-year-ahead representation, and a bounded head with conformal calibration outputs the forecast and its interval. Hatched boxes are frozen pretrained backbones; dashed boxes mark the optional street-level modality; $r^m=[a,q,\delta]$ are the reliability descriptors of \cref{sec:method}. Generated by \texttt{scripts/make\_fig\_framework.py}.}
+  \label{fig:framework}
+\end{figure}
+
+% =====================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Housing affordability prediction.}
+Supply constraints from land-use regulation are a central explanation of affordability deterioration in coastal US cities~\citep{quigley2004unaffordable}. Administrative records have been used to study and predict eviction~\citep{desmond2017evicted}, and predictive models have been used to prioritise municipal interventions such as building inspections~\citep{glaeser2016inspections}. Our earlier study~\citep{rahman_prior} benchmarked Random Forest, XGBoost~\citep{chen2016xgboost} and LightGBM~\citep{ke2017lightgbm} on an NTA-level panel for New York City, with SHAP attributions and Moran's~$I$ diagnostics. Its NTA-level Moran's~$I$ used approximate centroid coordinates; here spatial diagnostics use polygon contiguity. \todo{Extend with verified references on gentrification and displacement prediction.}
+
+\paragraph{Imagery for socioeconomic inference.}
+Satellite imagery combined with machine learning has been used to estimate poverty and consumption in data-scarce regions~\citep{jean2016poverty}. \todo{Add verified references on urban socioeconomic inference from aerial, satellite and street-level imagery.}
+
+\paragraph{Graph and temporal models for areal data.}
+Graph attention networks~\citep{velickovic2018gat,brody2022gatv2} learn weighted aggregations over neighbouring nodes, and recurrent units~\citep{cho2014gru} summarise sequences. \todo{Add verified references on spatio-temporal GNNs for areal socioeconomic data.}
+
+\paragraph{Uncertainty and explanation.}
+Split conformal prediction~\citep{vovk2005alrw,lei2018conformal} gives finite-sample marginal coverage under exchangeability. Monte Carlo dropout~\citep{gal2016dropout} approximates epistemic uncertainty. Perturbation-based methods~\citep{zeiler2014occlusion} and Shapley-value attributions~\citep{lundberg2017shap} are widely used to explain image and tabular models respectively.
+
+% =====================================================================
+\section{Study area and data}\label{sec:data}
+
+\subsection{Spatial units}
+The unit of analysis is the 2020 NYC Neighbourhood Tabulation Area. Of the 239 NTAs in the legacy panel (four boroughs; Staten Island excluded, as in~\citep{rahman_prior}), 181 are residential (NTA type 0). The remaining 58 are parks and open space (34), cemeteries (14), special-use areas (7), airports (2) and Rikers Island (1). % [R]
+The rent-burden share is undefined for units with no renter households. The main analysis therefore uses the 181 residential NTAs (\cref{fig:study_area}); the median residential NTA covers about \SI{2.3}{\kilo\metre\squared}. % [R]
+\todo{Decide whether to include Staten Island; this would give five folds for leave-one-borough-out evaluation.}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/study_area.pdf}
+  \caption{Study area and sampling design. (a) The 239 2020 NTAs in the Bronx, Brooklyn, Manhattan and Queens: 181 residential NTAs are used, and 58 non-residential NTAs are excluded because their rent-burden share is undefined or unstable. Staten Island's 23 NTAs are not included. (b) NAIP sampling for one NTA, Jackson Heights (QN0301): 20 non-overlapping $224\times224$\,m patch footprints, spread across the NTA and taken from a single citywide grid, so no image area belongs to two NTAs. The same footprints are reused in every year. Seven small NTAs have fewer than 20 patches (minimum 11). (c) Excluded NTAs by 2020 NTA type. Generated by \texttt{scripts/make\_fig\_study\_area.py} from NYC Open Data boundaries.}
+  \label{fig:study_area}
+\end{figure}
+
+\subsection{Outcome}
+The outcome $y_{i,t}\in[0,1]$ is the share of renter-occupied units in NTA $i$ paying at least 50\% of household income on gross rent, from ACS 5-year table B25070 (cell 010 divided by cell 001) for the vintage ending in year $t$. Tract estimates are aggregated to NTAs by summing counts. Vintages up to 2019 use 2010 census tracts. These are apportioned to 2020 tracts using the Census Bureau's 2010--2020 tract relationship file, weighted by land area, and then assigned to NTAs with the city's official 2020 tract-to-NTA equivalency. This raises tract coverage for 2012--2019 from 94.3\% (GEOID join, as in the legacy panel) to 99.9\%. % [R]
+The resulting panel has 181 NTAs and 13 vintages (\num{2353} NTA-years) with no missing, zero or one values of $y$. For 2020--2022 it reproduces the legacy values exactly; for 2012--2019 values change by 0.0045 on average (more than 0.01 in 13\% of NTA-years), and city-wide renter totals no longer jump between the 2019 and 2020 vintages. The median 90\% margin of error of $y$ is 0.035. % [R] panel_summary.json
+Following~\citep{rahman_prior}, the denominator includes households for which the burden is ``not computed''. We also report results with those households excluded (B25070\_011). \pending{sensitivity result}
+
+\subsection{Socioeconomic predictors}
+ACS predictors (\cref{tab:acs}) are downloaded at tract level from the Census API for each 5-year vintage, together with their margins of error. Every ACS vintage is tagged with its public release date, and a feature enters a forecast only if it had been released before the forecast cutoff (\cref{sec:protocol}). Medians and the Gini index are not additive; they are approximated by the household-weighted mean of tract values. Executed residential evictions (NYC Open Data; \num{126636} records 2017--2026, of which \num{118488} have coordinates and \num{114461} fall in residential NTAs) are joined to NTAs spatially, counted by calendar year up to the cutoff and expressed per 1,000 renter households. Zillow Observed Rent Index values are taken at ZIP-code level (155 NYC ZIPs) and mapped to NTAs through modified ZCTAs, weighted by overlap area. For cutoff year $t$ we average the months December $t-1$ to November $t$, the values available by the cutoff, and record the share of the NTA's area that is covered. % [R]
+Because Zillow revises its history, the downloaded series is not the real-time vintage; we treat this as a limitation. Zillow coverage is far from complete and not random (\cref{fig:input_maps}c): in 2019 only 79 ZIP codes have a full year of index values, and 65 of the 181 residential NTAs (23 of 37 in the Bronx, 35 of 59 in Queens) lie entirely outside them. Missing rent-index values are therefore treated as a missing input with an availability mask, not imputed. % [R]
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/input_maps.pdf}
+  \caption{Outcome and socioeconomic inputs for the 181 residential NTAs in 2019 (non-residential NTAs light grey). (a) Severe rent burden share, ACS 2015--2019, from the corrected panel. (b) Court-executed residential evictions in 2019 per 1,000 renter households (\num{15368} geocoded executions joined to NTA polygons; colour scale capped at the 98th percentile). (c) Share of each NTA's area lying in a ZIP code with a complete year of Zillow Observed Rent Index values. Generated by \texttt{scripts/make\_fig\_input\_maps.py}.}
+  \label{fig:input_maps}
+\end{figure}
+
+\begin{table}[!tbp]
+\centering
+\caption{ACS predictors (5-year estimates, tract level, aggregated to NTA). Ratios are formed after aggregation.}
+\label{tab:acs}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+ACS table & Quantity \\
+\midrule
+B25070 & Gross rent as a percentage of household income (burden bands 30--34, 35--39, 40--49, $\ge$50, not computed) \\
+B19013, B25119 & Median household income; median renter household income \\
+B25064, B25058 & Median gross rent; median contract rent \\
+B25003, B25002 & Tenure (owner, renter); occupancy and vacancy \\
+B23025 & Labour force and unemployment \\
+B25014 & Occupants per room; renter severe crowding ($>$1.5 per room) \\
+B08301 & Means of transportation to work (public transit) \\
+B19083 & Gini index of income inequality \\
+B01003 & Total population \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Imagery}
+\paragraph{Aerial (NAIP).} USDA NAIP orthoimagery (red, green, blue and near-infrared at about \SI{1}{\metre}) is sampled as $224\times224$\,m chips. Chip footprints are drawn once from a single citywide grid in which each cell belongs to exactly one NTA, and are reused in every year. This yields \num{3591} non-overlapping footprints, with 20 per NTA for 174 of the 181 residential NTAs. % [R]
+NAIP is not acquired every year. Each chip is therefore tagged with the acquisition date of the source quarter-quad, and the available years are determined by probing the archive rather than assumed. Over the study area, NAIP was flown in 2015, 2017, 2019, 2021 and 2022 with complete coverage of all \num{3591} patch footprints, and in 2023 only partially (504 footprints in 34 NTAs). Native resolution changed from 1.0\,m (2017) to 0.6\,m (2019--2022) and 0.3\,m (2023); all chips are resampled to 1\,m. The 2021 flights took place in October--November rather than summer, so 2021 chips differ in phenology and illumination from the other years. At most forecast cutoffs, the latest admissible NAIP image is therefore zero or one year old, and the observation age $\delta$ enters the fusion gate explicitly (\cref{sec:method}). % [R]
+
+\paragraph{Satellite (Sentinel-2).} Harmonised Sentinel-2 surface reflectance imagery is composited per summer season (June--September) after masking clouds with Cloud Score+~\citep{pasquarella2023csplus}, using Google Earth Engine~\citep{gorelick2017gee}. Each composite stores the per-pixel count of clear observations as a quality band. At \SI{10}{\metre} resolution, a $64\times64$ pixel (\SI{640}{\metre}) patch fits only about six times into the median NTA (1,176 non-overlapping patches; median 6 per NTA). % [R]
+Twenty independent patches per NTA, as originally planned, would require overlapping imagery, so Sentinel-2 is used with fewer patches per NTA. Every summer from 2018 to 2024 has a usable composite: 188--196 Sentinel-2 scenes intersect the study area per season, of which 91--128 pass a 60\% scene-cloud pre-filter, covering four MGRS tiles. % [R]
+
+\paragraph{Street-level (optional).} Dated street-level views from Mapillary are collected where available and treated as an optional modality that is frequently missing. \pending{coverage statistics}
+
+% =====================================================================
+\section{Audit of the legacy panel}\label{sec:audit}
+
+\Cref{tab:audit} summarises the defects found in the panel of~\citep{rahman_prior} (2,512 NTA-years, 239 NTAs, 2012--2022). All quantities are recomputed by the released pipeline. % [R]
+
+\begin{table}[!tbp]
+\centering
+\caption{Audit of the legacy NTA panel. All quantities were recomputed from the released files.}
+\label{tab:audit}
+\small
+\begin{tabularx}{\linewidth}{p{3.6cm}Xp{3.4cm}}
+\toprule
+Issue & Evidence & Correction \\
+\midrule
+Eviction features & Zero in every row of the released panel: the eviction file is keyed by NTA name, the panel by NTA code. A constant feature cannot carry predictive signal & Re-collected geocoded evictions; spatial join \\
+Zillow rent index & One citywide value per year; missing before 2015 & ZIP-level index mapped to NTAs \\
+Non-residential units & 58 of 239 NTAs; 433 zero-renter rows with target recorded as 0 & Restrict to 181 residential NTAs \\
+Crowding feature & Labelled renter severe crowding, but equal to the owner-occupied cell B25014\_007 in all \num{8372} tract-years checked against the Census API; denominator is all occupied units. The resulting rate is zero in 54\% of NTA-years & Renter cells B25014\_012--013 over B25014\_008 \\
+Duplicated unit & BX0802 appears twice per year (11 duplicate NTA-years), split by borough & Aggregate by NTA code only \\
+Tract vintages & 2010 tracts joined to 2020 NTAs by GEOID: 94.3\% coverage for 2012--2019 & Relationship-file apportionment: 99.9\% \\
+Target leakage & \texttt{rent\_burden\_30plus\_pct} contains the target's numerator; same-year input ($r=0.91$). Removing it changed LightGBM $R^2$ only slightly (0.9302 to 0.9196)~\citep{rahman_prior}, but the other inputs were also same-year & All ACS inputs lagged and release-dated \\
+Reported sample sizes & Borough counts given as 59/76/55/49 in one table and 50/69/38/82 in another (the latter matches the data); split sizes sum to \num{2629} $>$ \num{2512} & Counts recomputed from the released files \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Persistence.}
+Because consecutive 5-year vintages share four of their five survey years, $y_{i,t+1}$ is close to $y_{i,t}$ by construction. On the 181 residential NTAs, the persistence forecast $\yhat_{i,t+1}=y_{i,t}$ attains $R^2=0.910$ pooled over transitions (\num{1784} pairs, duplicated unit removed), and 0.85--0.95 for individual transitions. % [R]
+On the earlier study's test set (2021--2022, $n=478$ after merging the duplicated unit) it attains $R^2=0.979$, RMSE $=0.0183$ and MAE $=0.0122$, compared with the published LightGBM values of 0.9302, 0.0337 and 0.0185~\citep{rahman_prior}. % [R]
+Persistence thus outperforms the earlier model on all three metrics, even though that model used same-year inputs. We conclude that level-$R^2$ mainly measures persistence for this outcome. \Cref{fig:persistence} shows why: year-to-year changes vary about a third as much as levels across NTA-years (SD 0.020 vs.\ 0.066), and persistence weakens as the most recent input ages. % [R]
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/persistence.pdf}
+  \caption{Persistence of severe rent burden in the 181 residential NTAs (legacy panel, 2012--2022; duplicated NTA-years removed). (a) Next year's share against this year's; the line is $y_{t+1}=y_t$. (b) Distribution of one-year changes; dashed lines mark $\pm1$ standard deviation of the level, for scale. (c) $R^2$ of the persistence forecast $\hat y_{t+k}=y_t$ for input ages $k=1,2,3$ years; bars span the range over individual transitions. Because the latest admissible ACS vintage is often $t-1$ (\cref{fig:timeline}), the relevant baseline in the forecasting task is closer to $k=2$. Generated by \texttt{scripts/make\_fig\_persistence.py}.}
+  \label{fig:persistence}
+\end{figure} In this paper, the 0.9302 figure is quoted only as the earlier study's published value. All new results come from the re-specified forecasting task (\cref{sec:protocol}) and are not directly comparable to it.
+
+% =====================================================================
+\section{Forecasting protocol}\label{sec:protocol}
+
+\paragraph{Task.} At a forecast cutoff $\tau_t$ (31 December of year $t$), predict $y_{i,t+1}$ for every residential NTA $i$.
+
+\paragraph{Information sets.} In the \emph{primary} protocol, an ACS vintage is admissible only if its public release date precedes $\tau_t$, and the model sees imagery acquired up to $\tau_t$ and eviction counts up to $\tau_t$. Under the usual December release, the latest admissible vintage is $t-1$ (\cref{fig:timeline}a). It is not always $t-1$: the 2020 vintage was released in March 2022, so at $\tau_{2021}$ the latest admissible vintage is 2019, two years old (\cref{fig:timeline}b). The rule is therefore defined by release date, not by a fixed lag. Because consecutive inputs and targets share only two or three of their five survey years under this rule, the persistence baseline in the forecasting task is weaker than the one-year persistence reported in \cref{sec:audit}: on the corrected panel (\cref{sec:data}), carrying forward the latest admissible vintage gives a pooled $R^2$ of 0.820 over the ten transitions $t=2014$--$2023$ (0.67--0.88 per transition; lowest at $\tau_{2021}$, where the input is three years old) and 0.778 over $t=2018$--$2023$. % [R] forecast_samples_primary_summary.json In a \emph{sensitivity} protocol, the cutoff is moved to the actual release date of vintage $t$, so that ACS$(t)$ is admissible together with imagery acquired up to that date; persistence then reaches a pooled $R^2$ of 0.917 ($t=2013$--$2023$). % [R] Release dates are stored in a configuration file and checked against Census Bureau announcements. \todo{verify release dates}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/timeline.pdf}
+  \caption{Information available at the forecast cutoff. Each bar is the five-year survey window of an ACS 5-year vintage; the diamond marks its public release. Only vintages released before the cutoff (green; latest admissible in dark green) may be used as inputs. Imagery (blue: Sentinel-2 summer composites and NAIP flights) is admissible up to the cutoff. (a) In a typical year the latest admissible vintage is $t-1$. (b) The COVID-19 delay of the 2020 release leaves vintage 2019 as the latest input at the end of 2021. Release dates are from the Census Bureau release schedule. Imagery spans are the acquisition dates found in the Earth Engine archive; hatched NAIP bars mark partial coverage. \todo{verify release dates} Generated by \texttt{scripts/make\_fig\_timeline.py}.}
+  \label{fig:timeline}
+\end{figure}
+
+\paragraph{Sample size.} With ACS vintages 2012--2024, the primary protocol yields ten transitions ($t=2014$--$2023$; \num{1810} NTA-years) for tabular models. NAIP imagery (flown 2017, 2019, 2021 and 2022; \num{14364} chips, none with gaps) is admissible from $t=2017$, which gives seven multimodal transitions ($t=2017$--$2023$; \num{1267} NTA-years). At the cutoff the latest NAIP flight is 0.15--1.45 years old (median per year). % [R] image_manifest_primary_summary.json Executed-eviction records start in 2017, so eviction inputs are missing (not zero) before $t=2017$; the ZIP-level rent index is missing for 20\% of NTA-years in $t=2018$--$2023$. % [R]
+This motivates frozen image encoders and small trainable heads (\cref{sec:method}).
+
+\paragraph{Splits.}
+\begin{itemize}
+  \item \textbf{Temporal:} train on early transitions, validate on the next and test on the last one or two.
+  \item \textbf{Spatial:} blocked folds of contiguous NTAs, with a one-neighbour buffer excluded from training.
+  \item \textbf{Leave-one-borough-out:} train on three boroughs and test on the fourth (five folds if Staten Island is included).
+\end{itemize}
+For pre-2020 vintages, 91 2010-tracts are split between NTAs, so neighbouring NTAs share source data. The buffer in the spatial split guards against this. % [R]
+Scalers and imputers are fit on training folds only.
+
+\paragraph{Metrics.} Let $e^{\text{m}}$ and $e^{\text{p}}$ be the errors of a model and of persistence. We report:
+\begin{itemize}
+  \item skill relative to persistence, $\mathrm{SS}=1-\mathrm{MSE}(e^{\text{m}})/\mathrm{MSE}(e^{\text{p}})$;
+  \item $R^2$ on the change, $\Delta y_{i}=y_{i,t+1}-y_{i,t}$;
+  \item RMSE and MAE on levels; level-$R^2$ as a secondary metric only;
+  \item for intervals, empirical coverage and mean width at the 90\% nominal level, per year and per borough.
+\end{itemize}
+Each result is the mean $\pm$ standard deviation over \todo{N} random seeds. ACS margins of error are propagated to estimate the noise floor of $\Delta y$. For two overlapping 5-year estimates sharing a fraction $C$ of their survey years, the standard error of their difference is $\sqrt{1-C}\,\sqrt{\mathrm{SE}_1^2+\mathrm{SE}_2^2}$ (Census Bureau guidance for overlapping periods). Using NTA margins of error aggregated from tracts (root sum of squares, an approximation), sampling noise accounts for about 65\% of the variance of $\Delta y$ under the primary protocol ($t=2014$--$2023$; 64\% for $t=2018$--$2023$). Hence no model can be expected to exceed an $R^2$ of roughly 0.35 on the change, and skill relative to persistence must be read against this ceiling. % [R] approximation: tract MOEs treated as independent
+
+% =====================================================================
+\section{Method}\label{sec:method}
+
+
+
+\Cref{fig:framework} gives an overview of the model (\cref{sec:intro}).
+
+\subsection{Modality encoders}
+\paragraph{Imagery.} Each image patch $x$ is embedded by a frozen DINOv2 ViT-S/14 backbone~\citep{oquab2023dinov2}, with fixed ImageNet normalisation; $z=f_\theta(x)\in\R^{768}$ concatenates the class token and the mean of the $16\times16$ patch tokens (each 384-dimensional). Embeddings are computed once and cached. Because NAIP radiometry differs between flight years (\cref{sec:audit}), embeddings are centred per flight year before use; this uses no labels. Patch embeddings of NTA $i$ in year $t$ are pooled with a learned attention pooling,
+\begin{equation}
+  h^{\text{img}}_{i,t}=\sum_{k} \alpha_k\, W z_k,\qquad \alpha=\operatorname{softmax}_k\!\big(w^\top \tanh(V z_k)\big).
+\end{equation}
+The optional street-view branch uses the same backbone and its own pooling. The NAIP and Sentinel-2 streams are encoded separately.
+
+\paragraph{Socioeconomic.} Admissible tabular features $s_{i,t}$, including the latest released value of the outcome, are standardised and mapped by a two-layer MLP to $h^{\text{tab}}_{i,t}$.
+
+\subsection{Reliability-aware fusion}
+For each modality $m$ we form a reliability descriptor $r^m_{i,t}=[a^m_{i,t},\,q^m_{i,t},\,\delta^m_{i,t}]$. Here $a\in\{0,1\}$ indicates availability; $q$ is a quality score (for Sentinel-2, the fraction of clear observations; for NAIP, the mean over patches of the valid-pixel fraction times the land fraction of the footprint; for street views, the fraction of valid pixels); and $\delta$ is the observation age in years, measured from acquisition to the cutoff. A gate
+\begin{equation}
+  g^m_{i,t}=a^m_{i,t}\cdot\sigma\!\big(u_m^\top[h^m_{i,t};\,r^m_{i,t}]+b_m\big)
+\end{equation}
+weights each modality, and the fused representation is
+\begin{equation}
+  h_{i,t}=\sum_m g^m_{i,t}\,h^m_{i,t}+(1-g^m_{i,t})\,e_m,
+\end{equation}
+where $e_m$ is a learned placeholder for an absent or unreliable modality. Modality dropout during training exposes the model to missing inputs.
+
+\subsection{Spatial graph attention}
+NTAs form a graph with queen-contiguity edges. A GATv2 layer~\citep{brody2022gatv2} updates $h_{i,t}$ by attending over neighbours. Training is inductive: nodes in the test fold keep their (admissible) features in the graph, but their targets are never used in a loss.
+
+\subsection{Temporal module and output}
+A GRU~\citep{cho2014gru} summarises the sequence $\{h_{i,s}\}_{s\le t}$. Because sequences are at most a few steps long, it is compared against a last-state MLP and retained only if ablation supports it. The head predicts a change $\widehat{\Delta}_i$ on the logit scale relative to the latest admissible level, $\hat{y}_{i,t+1}=\operatorname{logistic}\big(\operatorname{logit}(y_{i,\mathrm{latest}})+\widehat{\Delta}_i\big)$, which keeps the forecast in $(0,1)$ and makes a zero change reproduce persistence. Shares of exactly 0 or 1 do not occur in the residential NTAs; levels are clipped to $[10^{-3},\,1-10^{-3}]$ before the logit. Training minimises the mean squared error with weight decay and early stopping on the validation year.
+
+\subsection{Uncertainty}
+Split conformal prediction~\citep{lei2018conformal} uses absolute residuals on a calibration year to produce intervals at the 90\% nominal level. Exchangeability is unlikely to hold across the 2020 pandemic break, so we report empirical coverage per year and per borough and make no guarantee claims under shift. MC dropout~\citep{gal2016dropout} is reported as a secondary estimate.
+
+\subsection{Explanations}
+We explain the model in three ways:
+\begin{enumerate}
+  \item occlusion and perturbation maps on image patches~\citep{zeiler2014occlusion};
+  \item leave-one-modality-out ablation at inference time, using the fusion masks;
+  \item maps of forecast residuals with Moran's~$I$~\citep{moran1950} on NTA contiguity weights.
+\end{enumerate}
+SHAP~\citep{lundberg2017shap} is used for the tabular baselines. Attention weights are not presented as explanations.
+
+\subsection{Baselines}
+\begin{enumerate}
+  \item persistence;
+  \item linear AR(1) on the latest released level;
+  \item LightGBM~\citep{ke2017lightgbm} on the admissible tabular features;
+  \item LightGBM reproducing the feature set of~\citep{rahman_prior}, evaluated under the new protocol;
+  \item MLP on tabular features only;
+  \item image-only model;
+  \item tabular + image concatenation without reliability gating.
+\end{enumerate}
+
+\subsection{Implementation}
+The pipeline uses Python 3.11, PyTorch, PyTorch Geometric, Hugging Face Transformers, Google Earth Engine, GeoPandas, Rasterio, SHAP and Captum, with YAML configuration. Code, configuration and data-collection scripts are released at \todo{repository URL}.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\noindent\pending{This section will be filled from evaluate.py outputs (results/). No numbers in it are final.}
+
+\subsection{Forecast accuracy}
+
+\begin{table}[!tbp]
+\centering
+\caption{One-year-ahead forecasting on residential NTAs, primary protocol, temporal split. SS: skill score relative to persistence. Mean $\pm$ s.d. over seeds. \pending{all cells}}
+\label{tab:main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model & SS $\uparrow$ & $R^2_{\Delta}$ $\uparrow$ & RMSE $\downarrow$ & MAE $\downarrow$ & $R^2$ (level) \\
+\midrule
+Persistence & 0 & \pend & \pend & \pend & \pend \\
+AR(1) & \pend & \pend & \pend & \pend & \pend \\
+LightGBM (admissible features) & \pend & \pend & \pend & \pend & \pend \\
+LightGBM (legacy feature set, re-evaluated) & \pend & \pend & \pend & \pend & \pend \\
+Tabular MLP & \pend & \pend & \pend & \pend & \pend \\
+Image only & \pend & \pend & \pend & \pend & \pend \\
+Concatenation fusion & \pend & \pend & \pend & \pend & \pend \\
+\textbf{UrbanVision} & \pend & \pend & \pend & \pend & \pend \\
+\midrule
+\multicolumn{6}{l}{\footnotesize Reported in~\citep{rahman_prior} (same-year estimation, different task): test $R^2=0.9302$, RMSE $=0.0337$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:main} reports accuracy under the temporal split. \pending{text}
+
+\subsection{Spatial generalisation}
+\pending{Spatial-block and leave-one-borough-out results: table and discussion.}
+
+\subsection{Ablations}
+
+\begin{table}[!tbp]
+\centering
+\caption{Ablation of UrbanVision components (skill score relative to persistence). \pending{all cells}}
+\label{tab:ablation}
+\small
+\begin{tabular}{lc}
+\toprule
+Variant & SS \\
+\midrule
+Full model & \pend \\
+-- NAIP & \pend \\
+-- Sentinel-2 & \pend \\
+-- street view & \pend \\
+-- reliability gating (plain concatenation) & \pend \\
+-- observation age in gate & \pend \\
+-- graph attention & \pend \\
+-- temporal module (last state only) & \pend \\
+NAIP vs.\ Sentinel-2 as the sole image source & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pending{ablation discussion; a component is reported as helpful only if its gain exceeds the across-seed standard deviation.}
+
+\subsection{Robustness to missing and stale inputs}
+\pending{Performance when imagery is withheld, degraded or artificially aged, and when the latest ACS vintage is withheld.}
+
+\subsection{Uncertainty calibration}
+\pending{Empirical coverage and width of 90\% intervals per year and per borough.}
+
+\subsection{Explanations and spatial residuals}
+\pending{Occlusion maps for selected NTAs, modality attribution, residual map and Moran's I.}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+\pending{Interpretation of results. Discuss when imagery adds skill beyond persistence (if it does), where the model fails, and policy relevance.}
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item The outcome is a 5-year moving estimate with substantial sampling error in small NTAs. Year-to-year changes may be close to the noise floor.
+  \item Severe rent burden is not directly visible in imagery. Any visual signal is indirect, coming from built form, density and land-use change.
+  \item NAIP is acquired irregularly, so imagery for some forecast years is stale. Street-level coverage is sparse and uneven.
+  \item Tract apportionment by land area assumes housing is spread uniformly within tracts.
+  \item Downloaded Zillow series are revised vintages, not real-time data.
+  \item The study covers one city. \todo{Staten Island decision}
+  \item The number of supervised transitions is small, which limits model complexity and the precision of temporal-test estimates.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+\pending{Conclusion, written once results are available.}
+
+\section*{Data and code availability}
+All source datasets are public: ACS (U.S. Census Bureau API, free key required), NYC Open Data boundaries and evictions, Zillow ZORI, USDA NAIP and Copernicus Sentinel-2 via Google Earth Engine, and optionally Mapillary. The collection pipeline, audit and configuration are available at \todo{repository URL}.
+
+\section*{Author information}
+\begin{tabular}{@{}ll@{}}
+Azizur Rahman (corresponding) & azizurusa22@gmail.com \\
+Nakib Uddin Ahmed & nakibuddin33@gmail.com \\
+Kadirur Rahman Chowdhury & kadirurrahmanchowdhury@gmail.com \\
+Mehjabin Ferdous & mehjabinferdousmu@gmail.com \\
+J.S. Jannatun Nayema & jsjannatunnayema23@gmail.com \\
+Md.\ Shahadat Hossain & shahadat.hossain.bio@gmail.com \\
+Akhlak Uz Zaman & akhlak@metrouni.edu.bd \\
+\end{tabular}
+
+\section*{Author contributions}
+\todo{CRediT statement for all seven authors}
+
+\section*{Acknowledgements}
+\todo{funding and acknowledgements}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

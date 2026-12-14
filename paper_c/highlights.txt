@@ -1,0 +1,6 @@
+Highlights (CEUS: 3-5 bullets, <= 85 characters each)
+- Unified audit of visual vs geographic skill: 4 encoders, 6 targets, 1,813 tracts
+- Density survives spatial-block holdout; image adds +0.21 to +0.40 R2 over location
+- Education, income, poverty lose 59-120% of image skill under block holdout
+- Imagery adds <= 0.01 R2 to lagged Census in prediction and validated small-area use
+- Model-based small-area MSE claims gains that fission validation does not confirm

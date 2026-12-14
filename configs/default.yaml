@@ -1,0 +1,248 @@
+# UrbanVision default configuration.
+# All relative paths are resolved against the repository root.
+# Override any key from the command line with:  --set section.key=value
+
+project:
+  name: UrbanVision
+  seed: 42
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  metadata: data/metadata
+  logs: data/metadata/logs
+  satellite: data/raw/satellite
+  aerial: data/raw/aerial
+  streetview: data/raw/streetview
+  socioeconomic: data/raw/socioeconomic
+  boundaries: data/raw/boundaries
+
+# --------------------------------------------------------------------------
+# Study area and time
+# --------------------------------------------------------------------------
+study_area:
+  state_fips: "36"
+  # NYC county FIPS -> borough. Staten Island (085) is excluded by default to
+  # stay consistent with the published panel (which excludes it); set
+  # include_staten_island: true to collect it (enables 5-fold leave-one-borough-out).
+  counties:
+    "005": Bronx
+    "047": Brooklyn
+    "061": Manhattan
+    "081": Queens
+    "085": Staten Island
+  include_staten_island: false
+  # Metric CRS used for all geometric operations (WGS 84 / UTM zone 18N).
+  metric_crs: "EPSG:32618"
+  # Fallback bounding box (lon_min, lat_min, lon_max, lat_max) if boundaries
+  # have not been downloaded yet.
+  bbox_wgs84: [-74.2591, 40.4774, -73.7004, 40.9176]
+
+time:
+  label_years: [2012, 2024]     # ACS 5-year vintages to request (inclusive)
+  imagery_years: [2018, 2024]   # proposed imagery period (availability is probed, not assumed)
+
+# --------------------------------------------------------------------------
+# Generic download behaviour
+# --------------------------------------------------------------------------
+download:
+  user_agent: "UrbanVision-research-pipeline/0.1"
+  max_attempts: 6
+  backoff_seconds: 2.0
+  timeout_connect: 15
+  timeout_read: 180
+  chunk_bytes: 1048576
+  # Refuse to start a download if free disk space would drop below this.
+  min_free_gb: 1.5
+
+# --------------------------------------------------------------------------
+# Legacy (published-paper) dataset
+# --------------------------------------------------------------------------
+legacy:
+  # Folder containing the published study's expanded_data/ CSVs.
+  source_dir: "~/Desktop/My All Research Paper/3. AI-Driven Housing Affordability Forecasting in New York City/expanded_data"
+  files:
+    - nta_panel_final.csv
+    - nta_acs_panel.csv
+    - acs_tract_raw.csv
+    - tract_nta_crosswalk.csv
+    - evictions_by_nta_year.csv
+    - zillow_zori_zip_annual.csv
+    - zillow_zori_citywide.csv
+  target_column: rent_burden_50plus_pct
+  id_column: nta_code
+  year_column: year
+  # Reported Test R^2 values of the previous study, kept verbatim and never
+  # mixed with newly computed results.
+  # Rahman et al. (2026), Applied Spatial Analysis and Policy 19:178,
+  # doi:10.1007/s12061-026-09955-4. The published version is authoritative;
+  # 0.9258 (pre-publication manuscript) and 0.9214 (old README) are superseded.
+  reported_results:
+    published_lightgbm_test_r2: 0.9302
+    published_lightgbm_test_rmse: 0.03372
+    published_lightgbm_test_mae: 0.0185
+    superseded_manuscript_lightgbm_test_r2: 0.9258
+    superseded_readme_lightgbm_test_r2: 0.9214
+
+# --------------------------------------------------------------------------
+# Data sources
+# --------------------------------------------------------------------------
+boundaries:
+  socrata_domain: data.cityofnewyork.us
+  datasets:
+    nta2020:            {id: 9nt8-h7nd, format: geojson, description: "2020 Neighborhood Tabulation Areas"}
+    tracts2020:         {id: 63ge-mke6, format: geojson, description: "2020 Census Tracts (clipped to shoreline)"}
+    tract2020_nta2020:  {id: hm78-6dwm, format: csv,     description: "2020 Census Tract to 2020 NTA/CDTA equivalency"}
+    tract2010_nta2010:  {id: 8ius-dhrr, format: csv,     description: "2010 Census Tract to 2010 NTA equivalency"}
+    boroughs:           {id: gthc-hcne, format: geojson, description: "Borough boundaries (clipped to shoreline)"}
+    modzcta:            {id: pri4-ifjk, format: geojson, description: "Modified ZIP Code Tabulation Areas"}
+  census_tract_relationship:
+    # Census 2020 tract <-> 2010 tract relationship file for New York State.
+    url: "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st36.txt"
+    filename: tab20_tract20_tract10_st36.txt
+
+acs:
+  dataset: acs/acs5
+  api_base: "https://api.census.gov/data"
+  api_key_env: CENSUS_API_KEY
+  include_moe: true
+  max_vars_per_call: 45
+  # Last ACS vintage tabulated on 2010 census tracts; later vintages use 2020 tracts.
+  last_2010_tract_vintage: 2019
+  # Legacy column name -> ACS variable (estimate). MOE columns are added as <name>_moe.
+  variables:
+    median_hh_income: B19013_001
+    renter_median_income: B25119_003
+    median_gross_rent: B25064_001
+    median_contract_rent: B25058_001
+    renter_hh_total: B25070_001
+    rent_burden_30_34: B25070_007
+    rent_burden_35_39: B25070_008
+    rent_burden_40_49: B25070_009
+    rent_burden_50plus: B25070_010
+    rent_burden_not_computed: B25070_011
+    total_occupied_units: B25003_001
+    owner_occupied: B25003_002
+    renter_occupied: B25003_003
+    total_housing_units: B25002_001
+    vacant_units: B25002_003
+    labor_force: B23025_003
+    unemployed: B23025_005
+    population: B01003_001
+    renter_hh_crowding_total: B25014_001   # legacy name; actually ALL occupied units (owners + renters)
+    # Legacy `severe_crowding_renter` was B25014_007 (OWNER-occupied, >2.00 per room),
+    # verified cell-for-cell on 8,372 tract-years (audit A9). Corrected renter cells:
+    renter_crowding_universe: B25014_008   # renter-occupied units
+    renter_crowded_151_200: B25014_012     # renter, 1.51-2.00 occupants per room
+    renter_crowded_201plus: B25014_013     # renter, >2.00 occupants per room
+    total_workers: B08301_001
+    transit_workers: B08301_010
+    gini_coefficient: B19083_001
+  release_dates_file: configs/acs_release_dates.yaml
+
+zillow:
+  zori_zip_url: "https://files.zillowstatic.com/research/public_csvs/zori/Zip_zori_uc_sfrcondomfr_sm_month.csv"
+  nyc_county_names: ["New York County", "Kings County", "Queens County", "Bronx County", "Richmond County"]
+  keep_full_file: false
+
+evictions:
+  dataset_id: 6z8x-wfk4
+  residential_only: true
+  page_size: 50000
+  # Only non-identifying fields are kept (no addresses, docket numbers or names).
+  fields: [executed_date, residential_commercial_ind, borough, eviction_zip, latitude, longitude, census_tract, nta]
+
+# --------------------------------------------------------------------------
+# Google Earth Engine imagery
+# --------------------------------------------------------------------------
+gee:
+  # Cloud project registered for Earth Engine. Can also be supplied via the
+  # EE_PROJECT environment variable or --set gee.project=<id>.
+  project: null
+  service_account: null       # optional: service-account e-mail
+  private_key_file: null      # optional: JSON key path for the service account
+  max_attempts: 5
+  backoff_seconds: 5.0
+
+sentinel2:
+  collection: COPERNICUS/S2_SR_HARMONIZED
+  rgb_bands: [B4, B3, B2]
+  multispectral_bands: [B8, B11, B12]
+  include_multispectral: false
+  scale_m: 10
+  # Seasonal composite windows (MM-DD). One composite per year per season.
+  seasons:
+    summer: ["06-01", "09-30"]
+  default_seasons: [summer]
+  scene_cloud_prefilter_pct: 60        # CLOUDY_PIXEL_PERCENTAGE pre-filter
+  cloud_mask_method: cloud_score_plus  # cloud_score_plus | scl | s2cloudless
+  cloud_score_plus:
+    collection: GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED
+    band: cs_cdf
+    clear_threshold: 0.60
+  scl_mask_classes: [3, 8, 9, 10]     # cloud shadow, cloud medium/high prob., cirrus
+  s2cloudless:
+    collection: COPERNICUS/S2_CLOUD_PROBABILITY
+    cloud_prob_threshold: 50
+    nir_dark_threshold: 0.15
+    cloud_proj_dist_km: 1.0
+    buffer_m: 50
+  composite_reducer: median
+  min_images_per_composite: 3
+  tile_size_px: 1024                  # download tile edge (pixels); keeps requests under GEE limits
+
+naip:
+  collection: USDA/NAIP/DOQQ
+  bands: [R, G, B, N]
+  # Geographic patch footprint (metres) and output size. Chips are resampled to
+  # a constant ground sampling distance so all NAIP years are comparable.
+  footprint_m: 224
+  chip_px: 224
+  years: null                          # null = every NAIP year found by the availability probe within time.imagery_years
+
+patches:
+  # Patch footprints are sampled once per NTA and reused for every year, so each
+  # location appears exactly once per year and never in two NTAs.
+  n_per_nta: 20
+  strategy: grid                       # grid | random
+  min_inside_fraction: 0.5
+  # 2020 NTA types: 0 residential; 5 Rikers Island; 6 special-use; 7 cemetery; 8 airport; 9 park/open space
+  keep_nta_types: ["0"]
+  sentinel2_footprint_m: 640
+
+# --------------------------------------------------------------------------
+# Optional modalities
+# --------------------------------------------------------------------------
+osm:
+  enabled: false
+  overpass_url: "https://overpass-api.de/api/interpreter"
+  snapshot_month_day: "07-01"          # attic snapshot date used for year t
+  polite_delay_seconds: 2.0
+  simplify_tolerance_deg: 0.0005
+  counts:
+    buildings: 'nwr["building"]'
+    residential_buildings: 'nwr["building"~"^(residential|apartments|house|detached|semidetached_house|terrace)$"]'
+    shops: 'nwr["shop"]'
+    amenities: 'nwr["amenity"]'
+    transit_stops: 'nwr["public_transport"="stop_position"]'
+
+mapillary:
+  enabled: false
+  token_env: MAPILLARY_ACCESS_TOKEN
+  api_base: "https://graph.mapillary.com"
+  images_per_nta_year: 10
+  search_half_width_m: 60
+  thumb_field: thumb_1024_url
+
+# --------------------------------------------------------------------------
+# Evaluation (Phase 4+)
+# --------------------------------------------------------------------------
+evaluation:
+  protocol: primary                 # primary | release (forecast_samples_<protocol>.csv)
+  first_t: 2014                     # earliest forecast cutoff year used for training
+  temporal:
+    val_t: [2021]
+    test_t: [2022, 2023]
+  rolling_first_test: 2017          # rolling-origin test years: 2017..last
+  seeds: [0, 1, 2, 3, 4]
+  interval_level: 0.90

@@ -1,0 +1,106 @@
+{
+  "protocol": "release",
+  "n_samples": 1991,
+  "transitions": [
+    {
+      "t": 2013,
+      "acs_vintage": 2013.0,
+      "n": 181.0,
+      "persistence_r2": 0.9278,
+      "persistence_rmse": 0.0176,
+      "sd_dy": 0.0169,
+      "median_target_se": 0.0193
+    },
+    {
+      "t": 2014,
+      "acs_vintage": 2014.0,
+      "n": 181.0,
+      "persistence_r2": 0.9364,
+      "persistence_rmse": 0.0167,
+      "sd_dy": 0.0167,
+      "median_target_se": 0.0191
+    },
+    {
+      "t": 2015,
+      "acs_vintage": 2015.0,
+      "n": 181.0,
+      "persistence_r2": 0.9332,
+      "persistence_rmse": 0.0174,
+      "sd_dy": 0.0174,
+      "median_target_se": 0.0193
+    },
+    {
+      "t": 2016,
+      "acs_vintage": 2016.0,
+      "n": 181.0,
+      "persistence_r2": 0.9396,
+      "persistence_rmse": 0.0166,
+      "sd_dy": 0.0165,
+      "median_target_se": 0.0197
+    },
+    {
+      "t": 2017,
+      "acs_vintage": 2017.0,
+      "n": 181.0,
+      "persistence_r2": 0.9535,
+      "persistence_rmse": 0.0145,
+      "sd_dy": 0.0142,
+      "median_target_se": 0.0194
+    },
+    {
+      "t": 2018,
+      "acs_vintage": 2018.0,
+      "n": 181.0,
+      "persistence_r2": 0.9265,
+      "persistence_rmse": 0.0176,
+      "sd_dy": 0.0158,
+      "median_target_se": 0.0196
+    },
+    {
+      "t": 2019,
+      "acs_vintage": 2019.0,
+      "n": 181.0,
+      "persistence_r2": 0.881,
+      "persistence_rmse": 0.0224,
+      "sd_dy": 0.022,
+      "median_target_se": 0.0235
+    },
+    {
+      "t": 2020,
+      "acs_vintage": 2020.0,
+      "n": 181.0,
+      "persistence_r2": 0.8837,
+      "persistence_rmse": 0.0223,
+      "sd_dy": 0.0223,
+      "median_target_se": 0.0242
+    },
+    {
+      "t": 2021,
+      "acs_vintage": 2021.0,
+      "n": 181.0,
+      "persistence_r2": 0.9092,
+      "persistence_rmse": 0.0192,
+      "sd_dy": 0.0192,
+      "median_target_se": 0.0249
+    },
+    {
+      "t": 2022,
+      "acs_vintage": 2022.0,
+      "n": 181.0,
+      "persistence_r2": 0.9007,
+      "persistence_rmse": 0.0198,
+      "sd_dy": 0.0197,
+      "median_target_se": 0.0252
+    },
+    {
+      "t": 2023,
+      "acs_vintage": 2023.0,
+      "n": 181.0,
+      "persistence_r2": 0.8864,
+      "persistence_rmse": 0.0211,
+      "sd_dy": 0.0198,
+      "median_target_se": 0.0258
+    }
+  ],
+  "release_dates_verified": false
+}

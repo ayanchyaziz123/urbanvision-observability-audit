@@ -1,0 +1,858 @@
+{
+  "source_dir": "/Users/rahmanazizur/Desktop/My All Research Paper/3. AI-Driven Housing Affordability Forecasting in New York City/expanded_data",
+  "files": {
+    "nta_panel_final.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/nta_panel_final.csv",
+      "sha256": "c42190ac475f564b4f684f00f4ba82ec5501f94d4d267dd0e6bf64d773b8d771",
+      "bytes": 1321668
+    },
+    "nta_acs_panel.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/nta_acs_panel.csv",
+      "sha256": "0065c69934bb5bf7b0f0c7bcf3887d97b6907ff7945695aecd6f91f920e24052",
+      "bytes": 962388
+    },
+    "acs_tract_raw.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/acs_tract_raw.csv",
+      "sha256": "485107bdd42e902dcb9e217040e5f0fd711261371b038766e1541a22c1a533d1",
+      "bytes": 4782202
+    },
+    "tract_nta_crosswalk.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/tract_nta_crosswalk.csv",
+      "sha256": "4a045707bf54bd918ceb556f6e614bb51c9036a3cd16c42ba0a343974e9864c5",
+      "bytes": 259964
+    },
+    "evictions_by_nta_year.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/evictions_by_nta_year.csv",
+      "sha256": "07c57168de321d63de99ed09a4e6558a6db418d4903f5c4c8449af84d1912709",
+      "bytes": 49814
+    },
+    "zillow_zori_zip_annual.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/zillow_zori_zip_annual.csv",
+      "sha256": "1729bc8700cec9731ac69d8fee6932be7c750f8f94450e3879895ca85a2409c5",
+      "bytes": 32615
+    },
+    "zillow_zori_citywide.csv": {
+      "path": "/Users/rahmanazizur/Desktop/UrbanVision /data/raw/socioeconomic/legacy/zillow_zori_citywide.csv",
+      "sha256": "0bd330ff6bac9e4ad87127db78a1c9fbb611ae2d8adb2ef0752bc3ab11c37be0",
+      "bytes": 211
+    }
+  },
+  "schemas": {
+    "nta_panel_final.csv": {
+      "n_rows": 2512,
+      "n_columns": 49,
+      "columns": [
+        {
+          "name": "nta_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 239
+        },
+        {
+          "name": "nta_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 239
+        },
+        {
+          "name": "borough_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 4
+        },
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 11
+        },
+        {
+          "name": "renter_hh_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1948
+        },
+        {
+          "name": "rent_burden_30_34",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1291
+        },
+        {
+          "name": "rent_burden_35_39",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1088
+        },
+        {
+          "name": "rent_burden_40_49",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1259
+        },
+        {
+          "name": "rent_burden_50plus",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1705
+        },
+        {
+          "name": "total_occupied_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1974
+        },
+        {
+          "name": "owner_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1828
+        },
+        {
+          "name": "renter_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1948
+        },
+        {
+          "name": "total_housing_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1978
+        },
+        {
+          "name": "vacant_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1449
+        },
+        {
+          "name": "labor_force",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2010
+        },
+        {
+          "name": "unemployed",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1529
+        },
+        {
+          "name": "population",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2095
+        },
+        {
+          "name": "renter_hh_crowding_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1974
+        },
+        {
+          "name": "severe_crowding_renter",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 122
+        },
+        {
+          "name": "total_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1997
+        },
+        {
+          "name": "transit_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1961
+        },
+        {
+          "name": "median_hh_income",
+          "dtype": "float64",
+          "null_fraction": 0.1859,
+          "n_unique": 2045
+        },
+        {
+          "name": "renter_median_income",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 2024
+        },
+        {
+          "name": "median_gross_rent",
+          "dtype": "float64",
+          "null_fraction": 0.1907,
+          "n_unique": 2023
+        },
+        {
+          "name": "median_contract_rent",
+          "dtype": "float64",
+          "null_fraction": 0.1915,
+          "n_unique": 2022
+        },
+        {
+          "name": "gini_coefficient",
+          "dtype": "float64",
+          "null_fraction": 0.1732,
+          "n_unique": 2074
+        },
+        {
+          "name": "rent_burden_30plus_pct",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2035
+        },
+        {
+          "name": "rent_burden_50plus_pct",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2023
+        },
+        {
+          "name": "vacancy_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2025
+        },
+        {
+          "name": "renter_share",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2030
+        },
+        {
+          "name": "homeownership_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2030
+        },
+        {
+          "name": "unemployment_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2046
+        },
+        {
+          "name": "severe_crowding_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1150
+        },
+        {
+          "name": "transit_commute_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2071
+        },
+        {
+          "name": "renter_income_ratio",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 1998
+        },
+        {
+          "name": "income_gap",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 1998
+        },
+        {
+          "name": "eviction_count",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1
+        },
+        {
+          "name": "eviction_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1
+        },
+        {
+          "name": "zillow_rent_index",
+          "dtype": "float64",
+          "null_fraction": 0.2675,
+          "n_unique": 8
+        },
+        {
+          "name": "covid_year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 2
+        },
+        {
+          "name": "borough_code",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 4
+        },
+        {
+          "name": "median_hh_income_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.2588,
+          "n_unique": 1862
+        },
+        {
+          "name": "renter_median_income_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.2671,
+          "n_unique": 1841
+        },
+        {
+          "name": "unemployment_rate_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.0951,
+          "n_unique": 1861
+        },
+        {
+          "name": "rent_burden_30plus_pct_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.0951,
+          "n_unique": 1852
+        },
+        {
+          "name": "vacancy_rate_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.0951,
+          "n_unique": 1842
+        },
+        {
+          "name": "median_gross_rent_lag1",
+          "dtype": "float64",
+          "null_fraction": 0.2635,
+          "n_unique": 1840
+        },
+        {
+          "name": "income_growth_yoy",
+          "dtype": "float64",
+          "null_fraction": 0.2361,
+          "n_unique": 1852
+        },
+        {
+          "name": "rent_growth_yoy",
+          "dtype": "float64",
+          "null_fraction": 0.2464,
+          "n_unique": 1838
+        }
+      ]
+    },
+    "nta_acs_panel.csv": {
+      "n_rows": 2512,
+      "n_columns": 36,
+      "columns": [
+        {
+          "name": "nta_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 239
+        },
+        {
+          "name": "nta_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 239
+        },
+        {
+          "name": "borough_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 4
+        },
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 11
+        },
+        {
+          "name": "renter_hh_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1948
+        },
+        {
+          "name": "rent_burden_30_34",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1291
+        },
+        {
+          "name": "rent_burden_35_39",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1088
+        },
+        {
+          "name": "rent_burden_40_49",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1259
+        },
+        {
+          "name": "rent_burden_50plus",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1705
+        },
+        {
+          "name": "total_occupied_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1974
+        },
+        {
+          "name": "owner_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1828
+        },
+        {
+          "name": "renter_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1948
+        },
+        {
+          "name": "total_housing_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1978
+        },
+        {
+          "name": "vacant_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1449
+        },
+        {
+          "name": "labor_force",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2010
+        },
+        {
+          "name": "unemployed",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1529
+        },
+        {
+          "name": "population",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2095
+        },
+        {
+          "name": "renter_hh_crowding_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1974
+        },
+        {
+          "name": "severe_crowding_renter",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 122
+        },
+        {
+          "name": "total_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1997
+        },
+        {
+          "name": "transit_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1961
+        },
+        {
+          "name": "median_hh_income",
+          "dtype": "float64",
+          "null_fraction": 0.1859,
+          "n_unique": 2045
+        },
+        {
+          "name": "renter_median_income",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 2024
+        },
+        {
+          "name": "median_gross_rent",
+          "dtype": "float64",
+          "null_fraction": 0.1907,
+          "n_unique": 2023
+        },
+        {
+          "name": "median_contract_rent",
+          "dtype": "float64",
+          "null_fraction": 0.1915,
+          "n_unique": 2022
+        },
+        {
+          "name": "gini_coefficient",
+          "dtype": "float64",
+          "null_fraction": 0.1732,
+          "n_unique": 2074
+        },
+        {
+          "name": "rent_burden_30plus_pct",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2035
+        },
+        {
+          "name": "rent_burden_50plus_pct",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2023
+        },
+        {
+          "name": "vacancy_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2025
+        },
+        {
+          "name": "renter_share",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2030
+        },
+        {
+          "name": "homeownership_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2030
+        },
+        {
+          "name": "unemployment_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2046
+        },
+        {
+          "name": "severe_crowding_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1150
+        },
+        {
+          "name": "transit_commute_rate",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 2071
+        },
+        {
+          "name": "renter_income_ratio",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 1998
+        },
+        {
+          "name": "income_gap",
+          "dtype": "float64",
+          "null_fraction": 0.1943,
+          "n_unique": 1998
+        }
+      ]
+    },
+    "acs_tract_raw.csv": {
+      "n_rows": 23059,
+      "n_columns": 28,
+      "columns": [
+        {
+          "name": "tract_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 4519
+        },
+        {
+          "name": "median_hh_income",
+          "dtype": "float64",
+          "null_fraction": 0.036,
+          "n_unique": 16883
+        },
+        {
+          "name": "renter_median_income",
+          "dtype": "float64",
+          "null_fraction": 0.0695,
+          "n_unique": 15497
+        },
+        {
+          "name": "median_gross_rent",
+          "dtype": "float64",
+          "null_fraction": 0.0403,
+          "n_unique": 2619
+        },
+        {
+          "name": "median_contract_rent",
+          "dtype": "float64",
+          "null_fraction": 0.0411,
+          "n_unique": 2581
+        },
+        {
+          "name": "renter_hh_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 3357
+        },
+        {
+          "name": "rent_burden_30_34",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 591
+        },
+        {
+          "name": "rent_burden_35_39",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 414
+        },
+        {
+          "name": "rent_burden_40_49",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 513
+        },
+        {
+          "name": "rent_burden_50plus",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1194
+        },
+        {
+          "name": "total_occupied_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 3860
+        },
+        {
+          "name": "owner_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1919
+        },
+        {
+          "name": "renter_occupied",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 3357
+        },
+        {
+          "name": "total_housing_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 4146
+        },
+        {
+          "name": "vacant_units",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 1104
+        },
+        {
+          "name": "labor_force",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 4774
+        },
+        {
+          "name": "unemployed",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 840
+        },
+        {
+          "name": "population",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 7242
+        },
+        {
+          "name": "renter_hh_crowding_total",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 3860
+        },
+        {
+          "name": "severe_crowding_renter",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 81
+        },
+        {
+          "name": "total_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 4419
+        },
+        {
+          "name": "transit_workers",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 3121
+        },
+        {
+          "name": "gini_coefficient",
+          "dtype": "float64",
+          "null_fraction": 0.0315,
+          "n_unique": 3347
+        },
+        {
+          "name": "state_fips",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 1
+        },
+        {
+          "name": "county_fips",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 4
+        },
+        {
+          "name": "tract_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 1507
+        },
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 11
+        },
+        {
+          "name": "borough",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 4
+        }
+      ]
+    },
+    "tract_nta_crosswalk.csv": {
+      "n_rows": 2327,
+      "n_columns": 8,
+      "columns": [
+        {
+          "name": "geoid",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 2327
+        },
+        {
+          "name": "county",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 5
+        },
+        {
+          "name": "borough",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 5
+        },
+        {
+          "name": "borocode",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 5
+        },
+        {
+          "name": "tract",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 1530
+        },
+        {
+          "name": "nta_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 262
+        },
+        {
+          "name": "nta_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 262
+        },
+        {
+          "name": "cd_name",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 71
+        }
+      ]
+    },
+    "evictions_by_nta_year.csv": {
+      "n_rows": 1764,
+      "n_columns": 3,
+      "columns": [
+        {
+          "name": "nta_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 191
+        },
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 10
+        },
+        {
+          "name": "eviction_count",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 240
+        }
+      ]
+    },
+    "zillow_zori_zip_annual.csv": {
+      "n_rows": 1672,
+      "n_columns": 3,
+      "columns": [
+        {
+          "name": "zip_code",
+          "dtype": "object",
+          "null_fraction": 0.0,
+          "n_unique": 209
+        },
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 8
+        },
+        {
+          "name": "zori",
+          "dtype": "float64",
+          "null_fraction": 0.5724,
+          "n_unique": 715
+        }
+      ]
+    },
+    "zillow_zori_citywide.csv": {
+      "n_rows": 8,
+      "n_columns": 2,
+      "columns": [
+        {
+          "name": "year",
+          "dtype": "int64",
+          "null_fraction": 0.0,
+          "n_unique": 8
+        },
+        {
+          "name": "zillow_rent_index",
+          "dtype": "float64",
+          "null_fraction": 0.0,
+          "n_unique": 8
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "nta2020": {
+    "n_features": 262,
+    "columns": [
+      "shape_area",
+      "ntaname",
+      "cdtaname",
+      "shape_leng",
+      "boroname",
+      "ntatype",
+      "nta2020",
+      "borocode",
+      "countyfips",
+      "ntaabbrev",
+      "cdta2020"
+    ],
+    "crs": "EPSG:4326",
+    "invalid_geometries": 0,
+    "by_borough": {
+      "Queens": 82,
+      "Brooklyn": 69,
+      "Bronx": 50,
+      "Manhattan": 38,
+      "Staten Island": 23
+    },
+    "by_type": {
+      "0 (residential)": 197,
+      "9 (park/open space)": 40,
+      "7 (cemetery)": 14,
+      "6 (special-use (military, Navy Yard, UN, rail yards))": 8,
+      "8 (airport)": 2,
+      "5 (correctional (Rikers Island))": 1
+    },
+    "area_km2": {
+      "min": 0.059,
+      "p10": 0.813,
+      "median": 2.29,
+      "p90": 5.715,
+      "max": 19.439
+    }
+  },
+  "legacy_panel_match": {
+    "panel_codes": 239,
+    "panel_codes_found_in_2020_ntas": 239,
+    "panel_codes_not_in_2020_ntas": [],
+    "panel_codes_by_nta_type": {
+      "0": 181,
+      "9": 34,
+      "7": 14,
+      "6": 7,
+      "8": 2,
+      "5": 1
+    },
+    "study_area_2020_ntas_absent_from_panel": [],
+    "absent_by_type": {},
+    "conclusion": "Panel identifiers are 2020 NTA codes"
+  },
+  "tract_crosswalk": {
+    "n_2010_tracts_in_study_area": 2057,
+    "n_2010_tracts_mapped_via_relationship_file": 2055,
+    "n_2010_tracts_split_across_multiple_ntas": 91,
+    "n_2020_tracts_in_equivalency": 2327,
+    "legacy_2010_vintage_tracts": 2057,
+    "share_matched_by_naive_geoid_join": 0.9431,
+    "share_matched_via_relationship_file": 0.999,
+    "output": "/Users/rahmanazizur/Desktop/UrbanVision /data/processed/crosswalk_tract2010_nta2020.csv"
+  }
+}
