@@ -1,0 +1,65 @@
+% Cover letter for submission to Applied Spatial Analysis and Policy.
+% Build: tectonic cover_letter.tex
+\documentclass[10pt]{letter}
+\usepackage[margin=0.85in,top=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\signature{Azizur Rahman\\
+Indiana Wesleyan University, Marion, IN, USA\\
+\href{mailto:azizur.rahman@myemail.indwes.edu}{azizur.rahman@myemail.indwes.edu}\\
+on behalf of all authors}
+\address{}
+\makeatletter\renewcommand{\ps@firstpage}{\ps@empty}\makeatother
+\pagestyle{empty}
+\date{\today}
+
+\begin{document}
+\begin{letter}{The Editors\\
+Applied Spatial Analysis and Policy}
+
+\opening{Dear Editors,}
+
+We submit the manuscript \emph{``What can aerial imagery see beyond location? A target-dependent audit of
+physical observability and geographic shortcuts for census-tract estimation''} for consideration as a
+research article in \emph{Applied Spatial Analysis and Policy}.
+
+Aerial and satellite imagery are increasingly used to estimate neighbourhood characteristics where
+survey data are sparse or out of date. Because socioeconomic outcomes are spatially autocorrelated,
+however, a model can score well by learning \emph{where} a place is rather than \emph{what} it looks
+like. Our manuscript proposes a unified auditing framework that separates these two sources of skill.
+We apply it to four frozen visual encoders, six American Community Survey targets and 1,813 New York
+City census tracts. The framework combines nested spatial holdouts, the incremental information of
+imagery beyond geographic and Census baselines, temporal transfer, survey-noise ceilings from ACS
+margins of error, and small-area estimation gains validated by data fission, all with bootstrap
+confidence intervals.
+
+The results are clearly target-dependent. Imagery carries a location-independent and temporally
+stable signal for housing and population density. For income, education, poverty and rent burden,
+most of the apparent skill disappears once whole spatial blocks are held out, and imagery adds at most
+0.07 in $R^2$ over coordinates and at most 0.01 over lagged Census covariates. We believe the paper
+suits the journal because it addresses a spatial-analytical question with direct policy relevance:
+which neighbourhood indicators can responsibly be estimated from imagery for planning and resource
+allocation, and which cannot without further evidence.
+
+The manuscript builds on our earlier article in this journal (Rahman et al., 2026,
+doi:10.1007/s12061-026-09955-4), which forecast housing affordability at the level of 181
+Neighbourhood Tabulation Areas. The present work asks a different question, at a different spatial
+unit (census tracts), with six targets, four encoders and a new auditing framework. It reuses the
+earlier study's imagery footprints and spatial blocks, and one short subsection re-examines the
+earlier NTA-level setting under spatial-block holdout as motivation. All other analyses and results are
+new. In line with the journal's double-blind procedure, the earlier article is cited in the third
+person, and author details are provided only on the separate title page.
+
+We confirm that the manuscript is original, has not been published elsewhere and is not under
+consideration by another journal. All authors have approved the submission. The authors declare no
+competing interests and received no specific funding. All data are publicly available, and the code
+and result files are in a public repository (link on the title page). The use of a large language model to assist
+with code, analysis and drafting is disclosed in the manuscript.
+
+Thank you for considering our manuscript.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}
